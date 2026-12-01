@@ -141,8 +141,54 @@ function clean_location(PDO $pdo, array $d, int $ignoreId = 0): array
         'status'        => $status,
         'is_accessible' => $accessible,
         'floor_info'    => opt($d, 'floor_info', 100),
+        'room_info'     => opt($d, 'room_info', 120),
         'opening_hours' => opt($d, 'opening_hours', 120),
         'contact_info'  => opt($d, 'contact_info', 160),
+    ];
+}
+
+/** Validate and normalise a room payload inside a building or facility. */
+function clean_room(PDO $pdo, array $d): array
+{
+    $locationId = filter_var($d['location_id'] ?? null, FILTER_VALIDATE_INT);
+    if (!$locationId) {
+        json_out(['message' => 'Please choose a building or location.'], 422);
+    }
+    $q = $pdo->prepare('SELECT 1 FROM campus_locations WHERE id = ?');
+    $q->execute([$locationId]);
+    if (!$q->fetchColumn()) {
+        json_out(['message' => 'Selected building or location was not found.'], 404);
+    }
+
+    $floor = trim((string)($d['floor_label'] ?? ''));
+    $name  = trim((string)($d['room_name'] ?? ''));
+    if ($floor === '' || mb_strlen($floor) > 60) {
+        json_out(['message' => 'Please enter a valid floor (max 60 characters).'], 422);
+    }
+    if ($name === '' || mb_strlen($name) > 160) {
+        json_out(['message' => 'Please enter a room or facility name (max 160 characters).'], 422);
+    }
+
+    $roomType = opt($d, 'room_type', 60);
+    if ($roomType !== null) {
+        $cat = $pdo->prepare('SELECT 1 FROM location_categories WHERE category_name = ?');
+        $cat->execute([$roomType]);
+        if (!$cat->fetchColumn()) {
+            json_out(['message' => 'Choose a valid room type.'], 422);
+        }
+    }
+
+    $sort = filter_var($d['sort_order'] ?? 0, FILTER_VALIDATE_INT);
+
+    return [
+        'location_id'   => (int)$locationId,
+        'building_name' => opt($d, 'building_name', 120),
+        'floor_label'   => $floor,
+        'room_number'   => opt($d, 'room_number', 40),
+        'room_name'     => $name,
+        'room_type'     => $roomType,
+        'notes'         => opt($d, 'notes', 255),
+        'sort_order'    => $sort === false ? 0 : (int)$sort,
     ];
 }
 
@@ -196,17 +242,39 @@ try {
         $showAll = isset($_GET['all']) && current_user() !== null;
         $sql = 'SELECT l.id, l.location_name, c.category_name AS category, c.marker_color,
                        l.department, l.description, l.latitude, l.longitude, l.status,
-                       l.is_accessible, l.floor_info, l.opening_hours, l.contact_info, l.updated_at
+                       l.is_accessible, l.floor_info, l.room_info, l.opening_hours, l.contact_info, l.updated_at
                 FROM campus_locations l
                 LEFT JOIN location_categories c ON c.id = l.category_id'
              . ($showAll ? '' : " WHERE l.status <> 'inactive'")
              . ' ORDER BY l.location_name';
 
-        $rows = array_map(static function (array $r): array {
+        $roomsBy = [];
+        $roomRows = $pdo->query(
+            'SELECT id, location_id, building_name, floor_label, room_number, room_name, room_type, notes, sort_order
+             FROM location_rooms
+             ORDER BY sort_order, id'
+        )->fetchAll();
+        foreach ($roomRows as $rm) {
+            $lid = (int)$rm['location_id'];
+            $roomsBy[$lid][] = [
+                'id'            => (int)$rm['id'],
+                'location_id'   => $lid,
+                'building_name' => $rm['building_name'],
+                'floor_label'   => $rm['floor_label'],
+                'room_number'   => $rm['room_number'],
+                'room_name'     => $rm['room_name'],
+                'room_type'     => $rm['room_type'],
+                'notes'         => $rm['notes'],
+                'sort_order'    => (int)$rm['sort_order'],
+            ];
+        }
+
+        $rows = array_map(static function (array $r) use ($roomsBy): array {
             $r['id']            = (int)$r['id'];
             $r['latitude']      = (float)$r['latitude'];
             $r['longitude']     = (float)$r['longitude'];
             $r['is_accessible'] = (bool)$r['is_accessible'];
+            $r['rooms']         = $roomsBy[$r['id']] ?? [];
             return $r;
         }, $pdo->query($sql)->fetchAll());
         json_out($rows);
@@ -381,13 +449,13 @@ try {
         $q = $pdo->prepare(
             'INSERT INTO campus_locations
                (location_name, category_id, department, description, latitude, longitude,
-                status, is_accessible, floor_info, opening_hours, contact_info)
-             VALUES (?,?,?,?,?,?,?,?,?,?,?)'
+                status, is_accessible, floor_info, room_info, opening_hours, contact_info)
+             VALUES (?,?,?,?,?,?,?,?,?,?,?,?)'
         );
         $q->execute([
             $f['name'], $f['category_id'], $f['department'], $f['description'],
             $f['latitude'], $f['longitude'], $f['status'] ?? 'unknown', $f['is_accessible'] ?? 0,
-            $f['floor_info'], $f['opening_hours'], $f['contact_info'],
+            $f['floor_info'], $f['room_info'], $f['opening_hours'], $f['contact_info'],
         ]);
         $id = (int)$pdo->lastInsertId();
         audit($pdo, $user['id'], 'create', 'campus_locations', $id, $f['name']);
@@ -408,14 +476,14 @@ try {
             'UPDATE campus_locations
              SET location_name = ?, category_id = ?, department = ?, description = ?,
                  latitude = ?, longitude = ?, status = COALESCE(?, status),
-                 is_accessible = COALESCE(?, is_accessible), floor_info = ?,
+                 is_accessible = COALESCE(?, is_accessible), floor_info = ?, room_info = ?,
                  opening_hours = ?, contact_info = ?
              WHERE id = ?'
         );
         $q->execute([
             $f['name'], $f['category_id'], $f['department'], $f['description'],
             $f['latitude'], $f['longitude'], $f['status'], $f['is_accessible'],
-            $f['floor_info'], $f['opening_hours'], $f['contact_info'], $id,
+            $f['floor_info'], $f['room_info'], $f['opening_hours'], $f['contact_info'], $id,
         ]);
 
         $exists = $pdo->prepare('SELECT 1 FROM campus_locations WHERE id = ?');
@@ -446,6 +514,72 @@ try {
         }
         audit($pdo, $user['id'], 'deactivate', 'campus_locations', $id);
         json_out(['message' => 'Location deactivated.']);
+    }
+
+    /* ---- building rooms / floors (staff) ---- */
+    if ($method === 'POST' && $action === 'room') {
+        $user = require_login();
+        require_json();
+        $r = clean_room($pdo, input());
+
+        $q = $pdo->prepare(
+            'INSERT INTO location_rooms
+               (location_id, building_name, floor_label, room_number, room_name, room_type, notes, sort_order)
+             VALUES (?,?,?,?,?,?,?,?)'
+        );
+        $q->execute([
+            $r['location_id'], $r['building_name'], $r['floor_label'],
+            $r['room_number'], $r['room_name'], $r['room_type'], $r['notes'], $r['sort_order'],
+        ]);
+        $id = (int)$pdo->lastInsertId();
+        audit($pdo, $user['id'], 'create', 'location_rooms', $id, $r['room_name']);
+        json_out(['message' => 'Room added.', 'id' => $id], 201);
+    }
+
+    if ($method === 'PUT' && $action === 'room') {
+        $user = require_login();
+        require_json();
+        $d  = input();
+        $id = filter_var($d['id'] ?? null, FILTER_VALIDATE_INT);
+        if (!$id) {
+            json_out(['message' => 'Valid room id required.'], 422);
+        }
+        $r = clean_room($pdo, $d);
+
+        $exists = $pdo->prepare('SELECT 1 FROM location_rooms WHERE id = ?');
+        $exists->execute([$id]);
+        if (!$exists->fetchColumn()) {
+            json_out(['message' => 'Room not found.'], 404);
+        }
+
+        $q = $pdo->prepare(
+            'UPDATE location_rooms
+             SET location_id = ?, building_name = ?, floor_label = ?, room_number = ?,
+                 room_name = ?, room_type = ?, notes = ?, sort_order = ?
+             WHERE id = ?'
+        );
+        $q->execute([
+            $r['location_id'], $r['building_name'], $r['floor_label'],
+            $r['room_number'], $r['room_name'], $r['room_type'], $r['notes'], $r['sort_order'], $id,
+        ]);
+        audit($pdo, $user['id'], 'update', 'location_rooms', $id, $r['room_name']);
+        json_out(['message' => 'Room updated.']);
+    }
+
+    if ($method === 'DELETE' && $action === 'room') {
+        $user = require_login();
+        $d    = input();
+        $id   = filter_var($d['id'] ?? ($_GET['id'] ?? null), FILTER_VALIDATE_INT);
+        if (!$id) {
+            json_out(['message' => 'Valid room id required.'], 422);
+        }
+        $q = $pdo->prepare('DELETE FROM location_rooms WHERE id = ?');
+        $q->execute([$id]);
+        if ($q->rowCount() === 0) {
+            json_out(['message' => 'Room not found.'], 404);
+        }
+        audit($pdo, $user['id'], 'delete', 'location_rooms', $id);
+        json_out(['message' => 'Room removed.']);
     }
 
     json_out(['message' => 'Endpoint not found.'], 404);

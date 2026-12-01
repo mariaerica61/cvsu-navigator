@@ -15,7 +15,8 @@ header('X-Frame-Options: DENY');
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#9c3d60">
-<title>Administrator Dashboard | CvSU Silang Campus Map</title>
+<title>MeowMap Admin | CvSU Silang Campus Mapping System</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2222%20-2%20156%20156%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2276%22%20r%3D%2276%22%20fill%3D%22%23F8D3DD%22/%3E%3Cg%20stroke%3D%22%233f1d2b%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M50%2062%2046%2018l34%2022q20-7%2040%200l34-22-4%2044c8%2010%2011%2020%209%2031-5%2022-30%2032-59%2032s-54-10-59-32c-2-11%201-21%209-31z%22/%3E%3Cpath%20fill%3D%22%23EA9CAF%22%20stroke%3D%22none%22%20d%3D%22m55%2031%203%2020%2014-9zm90%200-17%2011%2014%209z%22/%3E%3Cpath%20fill%3D%22none%22%20d%3D%22M71%2082q7-9%2014%200M115%2082q7-9%2014%200M91%2097q4%207%209%200%205%207%209%200M32%2084l22%205M33%20104l21-4M168%2084l-22%205M167%20104l-21-4%22/%3E%3Cellipse%20fill%3D%22%23EA9CAF%22%20stroke%3D%22none%22%20cx%3D%2266%22%20cy%3D%2299%22%20rx%3D%229%22%20ry%3D%226%22/%3E%3Cellipse%20fill%3D%22%23EA9CAF%22%20stroke%3D%22none%22%20cx%3D%22134%22%20cy%3D%2299%22%20rx%3D%229%22%20ry%3D%226%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="admin.css">
@@ -57,10 +58,15 @@ header('X-Frame-Options: DENY');
     <symbol id="i-canteen" viewBox="0 0 24 24"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7 0 2 1.5 3 3.5 3"/></symbol>
     <symbol id="i-clinic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
     <symbol id="i-facility" viewBox="0 0 24 24"><path d="M4 21V4h10v17M14 9h6v12M2 21h20M8 8h2M8 12h2M8 16h2"/></symbol>
+    <symbol id="i-evacuation" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9.8C7.5 20.5 4 17 4 12V7z"/><path d="M9 12l2 2 4-4"/></symbol>
     <symbol id="i-entrance" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></symbol>
     <symbol id="i-parking" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9.5 17V8h3.5a3 3 0 0 1 0 6H9.5"/></symbol>
     <symbol id="i-restroom" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M9 22v-7H7l2-6h6l2 6h-2v7M12 15v7"/></symbol>
     <symbol id="i-other" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></symbol>
+    <symbol id="cathead" viewBox="28 3 144 144"><g stroke="#3f1d2b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="M50 62 46 18l34 22q20-7 40 0l34-22-4 44c8 10 11 20 9 31-5 22-30 32-59 32s-54-10-59-32c-2-11 1-21 9-31z"/><path fill="#EA9CAF" stroke="none" d="m55 31 3 20 14-9zm90 0-17 11 14 9z"/><path fill="none" d="M71 82q7-9 14 0M115 82q7-9 14 0M91 97q4 7 9 0 5 7 9 0M32 84l22 5M33 104l21-4M168 84l-22 5M167 104l-21-4"/><ellipse fill="#EA9CAF" stroke="none" cx="66" cy="99" rx="9" ry="6"/><ellipse fill="#EA9CAF" stroke="none" cx="134" cy="99" rx="9" ry="6"/></g></symbol>
+    <symbol id="l-cat" viewBox="0 0 24 24"><path d="M4 10V3l5 3.5a10 10 0 0 1 6 0L20 3v7c.7 1.1 1 2.3 1 3.5 0 4.1-4 7-9 7s-9-2.9-9-7c0-1.2.3-2.4 1-3.5z"/><path d="M8.5 12.5v.5M15.5 12.5v.5M11 15.5l1 1 1-1M2 15l4 .5M22 15l-4 .5"/></symbol>
+    <symbol id="l-paw" viewBox="0 0 24 24"><circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 11c-3 0-6 4-6 6.5 0 3 3.5 2.5 6 1.5 2.5 1 6 1.5 6-1.5 0-2.5-3-6.5-6-6.5z"/></symbol>
+    <symbol id="i-dog" viewBox="0 0 24 24"><path d="M7 6C4 5 2 8 3 13l3 1M17 6c3-1 5 2 4 7l-3 1M7 6q5-3 10 0l1 8c0 4-3 7-6 7s-6-3-6-7zM9.5 11v.5M14.5 11v.5M10.5 15h3L12 17z"/></symbol>
     <!-- original mascot: campus cat holding a map -->
     <symbol id="mascot" viewBox="0 0 200 190">
       <g stroke="#3f1d2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
@@ -70,7 +76,7 @@ header('X-Frame-Options: DENY');
         <path fill="#EA9CAF" stroke="none" d="m55 31 3 20 14-9zm90 0-17 11 14 9z"/>
         <path fill="none" d="M71 82q7-9 14 0M115 82q7-9 14 0M91 97q4 7 9 0 5 7 9 0M32 84l22 5M33 104l21-4M168 84l-22 5M167 104l-21-4"/>
         <ellipse fill="#EA9CAF" stroke="none" cx="66" cy="99" rx="9" ry="6"/><ellipse fill="#EA9CAF" stroke="none" cx="134" cy="99" rx="9" ry="6"/>
-        <path fill="#C2DC80" d="m58 128 28 8 28-8 28 8v40l-28-8-28 8-28-8z"/>
+        <path fill="#F8D3DD" d="m58 128 28 8 28-8 28 8v40l-28-8-28 8-28-8z"/>
         <path fill="none" d="M86 136v40M114 128v40"/>
         <path fill="none" stroke="#9c3d60" stroke-dasharray="2 10" d="M68 160q20-22 34-6t30-12"/>
         <circle fill="#fff" cx="58" cy="150" r="10"/><circle fill="#fff" cx="142" cy="154" r="10"/>
@@ -80,7 +86,15 @@ header('X-Frame-Options: DENY');
 </svg>
 
 <header class="bar">
-  <h1><span class="mark"><svg viewBox="30 5 140 135" aria-hidden="true"><use href="#mascot"/></svg></span><span>Administrator Dashboard<small>CvSU Silang Campus Mapping System</small></span></h1>
+  <h1>
+    <div class="mark">
+      <svg aria-hidden="true"><use href="#cathead"/></svg>
+    </div>
+    <div>
+      <span class="brand">Meow<b>Map</b></span>
+      <span class="tagline">Campus Mapping System · Admin</span>
+    </div>
+  </h1>
   <span class="who" id="who"></span>
   <a href="index.php"><svg class="ico"><use href="#i-map"/></svg>Public map</a>
   <button type="button" id="logoutBtn" hidden><svg class="ico"><use href="#i-out"/></svg>Sign out</button>
@@ -90,7 +104,13 @@ header('X-Frame-Options: DENY');
 
 <!-- SIGN IN -->
 <section id="loginView" class="card" hidden>
-  <svg class="mascot" viewBox="0 0 200 190" aria-hidden="true"><use href="#mascot"/></svg>
+  <div class="loginart">
+    <p class="bubble" id="bubble">Meow! Who goes there?</p>
+    <svg id="guard" viewBox="20 0 160 160" aria-hidden="true"><g stroke="#3f1d2b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="M50 62 46 18l34 22q20-7 40 0l34-22-4 44c8 10 11 20 9 31-5 22-30 32-59 32s-54-10-59-32c-2-11 1-21 9-31z"/><path fill="#EA9CAF" stroke="none" d="m55 31 3 20 14-9zm90 0-17 11 14 9z"/><path fill="none" d="M71 82q7-9 14 0M115 82q7-9 14 0M91 97q4 7 9 0 5 7 9 0M32 84l22 5M33 104l21-4M168 84l-22 5M167 104l-21-4"/><ellipse fill="#EA9CAF" stroke="none" cx="66" cy="99" rx="9" ry="6"/><ellipse fill="#EA9CAF" stroke="none" cx="134" cy="99" rx="9" ry="6"/></g>
+      <g class="paws" stroke="#3f1d2b" stroke-width="5"><g transform="translate(74 82)"><path fill="#fff" d="M-17 14c-6-18 2-32 17-32s23 14 17 32c-4 12-30 12-34 0z"/><g fill="#EA9CAF" stroke="none"><ellipse cx="0" cy="6" rx="9" ry="7"/><circle cx="-9" cy="-6" r="4"/><circle cx="0" cy="-10" r="4"/><circle cx="9" cy="-6" r="4"/></g></g><g transform="translate(126 82)"><path fill="#fff" d="M-17 14c-6-18 2-32 17-32s23 14 17 32c-4 12-30 12-34 0z"/><g fill="#EA9CAF" stroke="none"><ellipse cx="0" cy="6" rx="9" ry="7"/><circle cx="-9" cy="-6" r="4"/><circle cx="0" cy="-10" r="4"/><circle cx="9" cy="-6" r="4"/></g></g></g>
+    </svg>
+  </div>
+  <div class="loginform">
   <h2>Administrator Sign-In</h2>
   <p class="sub">Authorized staff only.</p>
   <form id="loginForm" novalidate>
@@ -104,11 +124,13 @@ header('X-Frame-Options: DENY');
     <p class="hint" id="capsNote" hidden>Caps Lock is on.</p>
     <button type="submit" class="btn wide" id="loginBtn"><svg class="ico"><use href="#i-in"/></svg>Sign In</button>
   </form>
+  </div>
 </section>
 
 <!-- DASHBOARD -->
 <div id="dash" class="layout" hidden>
   <nav class="sidenav" aria-label="Admin sections">
+    <svg class="peek" aria-hidden="true"><use href="#cathead"/></svg>
     <button type="button" data-tab="places" class="on"><svg class="ico"><use href="#i-list"/></svg>Places</button>
     <button type="button" data-tab="form"><svg class="ico"><use href="#i-plus"/></svg>Add / Edit</button>
     <button type="button" data-tab="reports"><svg class="ico"><use href="#i-flag"/></svg>Reports <b class="badge" id="reportBadge" hidden></b></button>
@@ -118,12 +140,29 @@ header('X-Frame-Options: DENY');
   <main>
     <!-- PLACES -->
     <div data-view="places">
-      <div class="stats">
-        <div class="stat"><strong id="sTotal">0</strong><span>Total locations</span></div>
-        <div class="stat"><strong id="sActive">0</strong><span>Visible on public map</span></div>
-        <div class="stat"><strong id="sMaint">0</strong><span>Maintenance / closed</span></div>
-        <div class="stat"><strong id="sOff">0</strong><span>Deactivated</span></div>
-        <div class="stat"><strong id="sNoPhoto">0</strong><span>Without photo</span></div>
+      <section class="welcome">
+        <div>
+          <small id="today"></small>
+          <h2 id="greet">Hello!</h2>
+          <div class="quickacts">
+            <button type="button" id="quickPlace"><svg class="ico"><use href="#i-pin"/></svg>Add a place</button>
+            <button type="button" id="quickRoom"><svg class="ico"><use href="#i-facility"/></svg>Add a room</button>
+            <button type="button" id="quickAnimal"><svg class="ico"><use href="#l-paw"/></svg>Pin an animal</button>
+            <button type="button" id="quickNotice"><svg class="ico"><use href="#i-bell"/></svg>Post a notice</button>
+          </div>
+        </div>
+        <svg class="welcomecat" viewBox="0 0 200 190" aria-hidden="true"><use href="#mascot"/></svg>
+      </section>
+      <div class="board">
+        <div class="stats">
+          <div class="stat"><svg class="ico"><use href="#i-pin"/></svg><strong id="sTotal">0</strong><span>Total pins</span></div>
+          <div class="stat"><svg class="ico"><use href="#i-eye"/></svg><strong id="sActive">0</strong><span>On public map</span></div>
+          <div class="stat"><svg class="ico"><use href="#l-paw"/></svg><strong id="sAnimal">0</strong><span>Animal pins</span></div>
+          <div class="stat"><svg class="ico"><use href="#i-off"/></svg><strong id="sMaint">0</strong><span>Maintenance / closed</span></div>
+          <div class="stat"><svg class="ico"><use href="#i-eyeoff"/></svg><strong id="sOff">0</strong><span>Deactivated</span></div>
+          <div class="stat"><svg class="ico"><use href="#i-photo"/></svg><strong id="sNoPhoto">0</strong><span>Need a photo</span></div>
+        </div>
+        <div class="glance"><h3>Campus at a glance</h3><div id="glance"></div></div>
       </div>
       <section class="card">
         <h2><svg class="ico"><use href="#i-list"/></svg>Campus Locations</h2>
@@ -139,12 +178,7 @@ header('X-Frame-Options: DENY');
           <button type="button" class="btn ghost" id="exportBtn"><svg class="ico"><use href="#i-download"/></svg>Export CSV</button>
           <button type="button" class="btn" id="newBtn"><svg class="ico"><use href="#i-plus"/></svg>Add location</button>
         </div>
-        <div class="tablewrap">
-          <table>
-            <thead><tr><th>Name</th><th>Category</th><th>Status</th><th>Updated</th><th>Actions</th></tr></thead>
-            <tbody id="rows"></tbody>
-          </table>
-        </div>
+        <div class="wall" id="rows"></div>
       </section>
     </div>
 
@@ -153,8 +187,9 @@ header('X-Frame-Options: DENY');
       <section class="card">
         <h2><svg class="ico"><use href="#i-edit"/></svg><span id="formTitle">Add Campus Location</span></h2>
         <p class="hint">Fields marked <em>*</em> are required.</p>
+        <p class="animalnote" id="animalNote" hidden><svg class="ico"><use href="#l-paw"/></svg>Animal pin: put it where the animal is usually seen.</p>
         <form id="locForm" novalidate>
-          <label for="name">Location name <em>*</em></label>
+          <label for="name"><span id="nameLabel">Location name</span> <em>*</em></label>
           <div class="withbtn">
             <input id="name" class="field" maxlength="160" placeholder="Please input the location name" required data-msg="Please input the location name.">
             <button type="button" data-mic="name" aria-label="Say the location name"><svg class="ico"><use href="#i-mic"/></svg></button>
@@ -168,17 +203,32 @@ header('X-Frame-Options: DENY');
                 <option value="inactive">Inactive</option>
               </select></div>
           </div>
-          <label for="department">Building / department</label>
-          <input id="department" class="field" maxlength="120" placeholder="Please input the building, e.g. ICT Building">
+          <label for="department" id="deptLabel">Building / department</label>
+          <input id="department" class="field" maxlength="120" list="buildingOptions" placeholder="Please input the building, e.g. Third Building">
+          <datalist id="buildingOptions"></datalist>
+          <div class="row">
+            <div><label for="floor_info" id="floorLabel">Floor</label><input id="floor_info" class="field" maxlength="100" list="floorOptions" placeholder="e.g. 1st Floor - 5th Floor"></div>
+            <div><label for="room_info" id="roomLabel">Room / specific area</label><input id="room_info" class="field" maxlength="120" placeholder="e.g. Room 215A or Behind the stage"></div>
+          </div>
+          <datalist id="floorOptions">
+            <option value="Ground Floor">
+            <option value="1st Floor">
+            <option value="2nd Floor">
+            <option value="3rd Floor">
+            <option value="4th Floor">
+            <option value="5th Floor">
+            <option value="1st Floor - 2nd Floor">
+            <option value="1st Floor - 5th Floor">
+            <option value="Behind the Stage">
+            <option value="Outdoor">
+          </datalist>
           <label for="description">Description and search keywords</label>
           <textarea id="description" class="field" maxlength="5000" placeholder="Please input a description. Add keywords such as gym, comlab, CR"></textarea>
           <div class="row">
-            <div><label for="floor_info">Floor / room</label><input id="floor_info" class="field" maxlength="100" placeholder="e.g. 2nd floor, Room 201"></div>
-            <div><label for="opening_hours">Opening hours</label><input id="opening_hours" class="field" maxlength="120" placeholder="Mon-Fri 8:00 AM - 5:00 PM"></div>
+            <div><label for="opening_hours" id="hoursLabel">Opening hours</label><input id="opening_hours" class="field" maxlength="120" placeholder="Mon-Fri 8:00 AM - 5:00 PM"></div>
+            <div class="placeonly"><label for="contact_info">Contact</label><input id="contact_info" class="field" maxlength="160" placeholder="Phone number or email"></div>
           </div>
-          <label for="contact_info">Contact</label>
-          <input id="contact_info" class="field" maxlength="160" placeholder="Please input a phone number or email">
-          <label class="check"><input type="checkbox" id="is_accessible"> Wheelchair accessible</label>
+          <label class="check placeonly"><input type="checkbox" id="is_accessible"> Wheelchair accessible</label>
           <div class="row">
             <div><label for="latitude">Latitude <em>*</em></label><input id="latitude" class="field" type="number" step="any" min="-90" max="90" placeholder="Pick on the map" required data-msg="Please input the latitude or pick it on the map."></div>
             <div><label for="longitude">Longitude <em>*</em></label><input id="longitude" class="field" type="number" step="any" min="-180" max="180" placeholder="Pick on the map" required data-msg="Please input the longitude or pick it on the map."></div>
@@ -222,6 +272,32 @@ header('X-Frame-Options: DENY');
               <div class="actions"><button type="submit" class="btn alt" id="photoBtn"><svg class="ico"><use href="#i-upload"/></svg>Upload photo</button></div>
             </form>
           </div>
+        </section>
+
+        <section class="card" id="roomsCard">
+          <h2><svg class="ico"><use href="#i-facility"/></svg>Rooms &amp; Floors inside this Building</h2>
+          <p class="hint" id="roomHint">Choose an existing building below (or save a new building first) to add specific floors and rooms.</p>
+          <form id="roomForm" novalidate>
+            <div class="row">
+              <div><label for="rLocation">Building / facility pin <em>*</em></label><select id="rLocation" class="field" required data-msg="Please choose a building."></select></div>
+              <div><label for="rBuilding">Building label</label><input id="rBuilding" class="field" maxlength="120" list="buildingOptions" placeholder="e.g. Third Building"></div>
+            </div>
+            <div class="row">
+              <div><label for="rFloor">Floor <em>*</em></label><input id="rFloor" class="field" maxlength="60" list="floorOptions" placeholder="e.g. 1st Floor" required data-msg="Please input the floor."></div>
+              <div><label for="rNumber">Room #</label><input id="rNumber" class="field" maxlength="40" placeholder="e.g. 315, 215A, ComLab 1"></div>
+            </div>
+            <div class="row">
+              <div><label for="rName">Room / office / facility name <em>*</em></label><input id="rName" class="field" maxlength="160" placeholder="e.g. HRM Laboratory" required data-msg="Please input the room name."></div>
+              <div><label for="rType">Category / type</label><select id="rType" class="field"></select></div>
+            </div>
+            <label for="rNotes">Notes / keywords</label>
+            <input id="rNotes" class="field" maxlength="255" placeholder="Optional details, e.g. Behind the stage, OSAS">
+            <div class="actions">
+              <button type="submit" class="btn alt" id="roomSaveBtn"><svg class="ico"><use href="#i-save"/></svg><span id="roomSaveLabel">Add Room</span></button>
+              <button type="button" class="btn ghost" id="roomCancelBtn" hidden><svg class="ico"><use href="#i-x"/></svg>Cancel Edit</button>
+            </div>
+          </form>
+          <div id="roomList" class="roomadmin"></div>
         </section>
       </div>
     </div>
@@ -275,9 +351,11 @@ const MAROON = '#9c3d60';
 const ICON_BY_CAT = {
   'Office':'i-office', 'Classroom':'i-classroom', 'Laboratory':'i-laboratory',
   'Computer Laboratory':'i-computer', 'Library':'i-library', 'Gymnasium':'i-gym',
-  'Canteen':'i-canteen', 'Clinic':'i-clinic', 'Facility':'i-facility',
-  'Entrance':'i-entrance', 'Parking':'i-parking', 'Restroom':'i-restroom', 'Other':'i-other'
+  'Canteen':'i-canteen', 'Clinic':'i-clinic', 'Facility':'i-facility', 'Evacuation':'i-evacuation',
+  'Entrance':'i-entrance', 'Parking':'i-parking', 'Restroom':'i-restroom', 'Other':'i-other',
+  'Campus Cat':'l-cat', 'Campus Dog':'i-dog', 'Other Animal':'l-paw'
 };
+const ANIMALS = ['Campus Cat', 'Campus Dog', 'Other Animal'];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
@@ -291,13 +369,17 @@ function inkFor(color) {
 }
 const ico = id => `<svg class="ico"><use href="#${id}"/></svg>`;
 
-let msgTimer = null;
+let msgTimer = null, msgFade = null;
 function say(text, isErr = false) {
   const m = $('msg');
+  clearTimeout(msgTimer); clearTimeout(msgFade);
   m.textContent = text || '';
   m.className = isErr ? 'err' : '';
-  clearTimeout(msgTimer);
-  if (text && !isErr) msgTimer = setTimeout(() => { m.textContent = ''; }, 6000);
+  if (!text) return;
+  msgTimer = setTimeout(() => {              // fade out after 5 seconds
+    m.classList.add('fade');
+    msgFade = setTimeout(() => { m.textContent = ''; m.className = ''; }, 600);
+  }, 5000);
 }
 
 async function request(url, options = {}) {
@@ -317,7 +399,7 @@ function fail(e) {
 }
 
 let categories = [], locations = [], photos = [], notices = [], reports = [];
-let editingId = null, pickMarker = null, pickMap = null, allLayer = null, signedIn = false;
+let editingId = null, editingRoomId = null, pickMarker = null, pickMap = null, allLayer = null, signedIn = false;
 
 /* ---------- required fields: "Please input ..." ---------- */
 function setError(input, text) {
@@ -347,21 +429,31 @@ document.addEventListener('input', e => { if (e.target.matches('[aria-invalid="t
 
 /* ---------- voice typing ---------- */
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let activeRec = null;
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-mic]');
   if (!b) return;
   if (!Recognition) return say('Voice input is not supported by this browser. Try Chrome or Edge.', true);
+  if (activeRec) return activeRec.abort();          // tap again to cancel
   const input = $(b.dataset.mic), rec = new Recognition();
+  let got = false, failed = '', timer = null;
   rec.lang = 'en-PH';
-  rec.onstart = () => b.classList.add('live');
-  rec.onend = () => b.classList.remove('live');
-  rec.onerror = () => say('I did not catch that. Please try again.', true);
+  rec.onstart = () => { b.classList.add('live'); say('Listening...'); timer = setTimeout(() => rec.stop(), 8000); };
   rec.onresult = ev => {
+    got = true;
     input.value = ev.results[0][0].transcript.replace(/\.$/, '');
     input.dispatchEvent(new Event('input', { bubbles: true }));
     if (input.id === 'mapSearch') $('mapSearchForm').requestSubmit();
   };
-  try { rec.start(); } catch { say('Voice input is already running.', true); }
+  rec.onerror = ev => { failed = ev.error; };
+  rec.onend = () => {
+    clearTimeout(timer); activeRec = null; b.classList.remove('live');
+    if (got || failed === 'aborted') return say('');
+    say(failed === 'not-allowed' ? 'Microphone permission was denied.'
+      : failed === 'network' ? 'Voice input needs internet. Try Chrome or Edge.' : 'I did not hear anything. Please try again.', true);
+  };
+  activeRec = rec;
+  try { rec.start(); } catch { activeRec = null; say('Voice input could not start.', true); }
 });
 
 /* ---------- sign in ---------- */
@@ -371,6 +463,11 @@ function showAuth(user) {
   $('dash').hidden = !signedIn;
   $('logoutBtn').hidden = !signedIn;
   $('who').textContent = user ? `${user.full_name} (${user.role})` : '';
+  if (user) {
+    const h = new Date().getHours();
+    $('greet').textContent = `Good ${h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening'}, ${user.full_name.split(' ')[0]}!`;
+    $('today').textContent = new Date().toLocaleDateString('en-PH', { weekday: 'long', month: 'long', day: 'numeric' });
+  }
   if (signedIn) { setTab('places'); loadData(); }
 }
 async function checkAuth() {
@@ -391,7 +488,16 @@ function showPassword(show) {
   $('seePass').setAttribute('aria-pressed', String(show));
   $('seePass').setAttribute('aria-label', show ? 'Hide password' : 'Show password');
   $('seeIcon').setAttribute('href', show ? '#i-eyeoff' : '#i-eye');
+  moveGuard();
 }
+/* paws over the eyes while a hidden password is being typed; peeking when it is shown */
+function moveGuard() {
+  const typing = document.activeElement === $('p') || $('p').value !== '';
+  const show = $('p').type === 'text';
+  $('guard').classList.toggle('hide', typing && !show);
+  $('bubble').textContent = show && typing ? 'I can see it now!' : typing ? 'I am not looking!' : 'Meow! Who goes there?';
+}
+['focus', 'blur', 'input'].forEach(ev => $('p').addEventListener(ev, () => setTimeout(moveGuard)));
 $('seePass').addEventListener('click', () => showPassword($('p').type === 'password'));
 $('p').addEventListener('keyup', e => { $('capsNote').hidden = !e.getModifierState?.('CapsLock'); });
 $('logoutBtn').addEventListener('click', async () => {
@@ -424,7 +530,17 @@ async function loadData() {
     const keep = $('category').value;
     $('category').innerHTML = '<option value="">Choose a category</option>' + categories.map(c => `<option>${esc(c.category_name)}</option>`).join('');
     $('category').value = keep;
-    render(); drawAllOnMap(); renderPhotos(); renderNotices(); renderReports();
+    const keepType = $('rType').value;
+    $('rType').innerHTML = '<option value="">Choose room type</option>' + categories.filter(c => !ANIMALS.includes(c.category_name)).map(c => `<option>${esc(c.category_name)}</option>`).join('');
+    $('rType').value = keepType;
+    const bldgs = [...new Set(locations.map(l => l.department || l.location_name).filter(Boolean))];
+    $('buildingOptions').innerHTML = bldgs.map(b => `<option value="${esc(b)}">`).join('');
+    const keepParent = $('rLocation').value;
+    $('rLocation').innerHTML = '<option value="">Choose a building / facility</option>' +
+      locations.filter(l => !ANIMALS.includes(l.category)).map(l => `<option value="${l.id}">${esc(l.location_name)}</option>`).join('');
+    if (editingId && locations.some(l => l.id === editingId)) $('rLocation').value = String(editingId);
+    else if (keepParent) $('rLocation').value = keepParent;
+    render(); drawAllOnMap(); renderPhotos(); renderRoomsPanel(); renderNotices(); renderReports();
   } catch (e) { fail(e); }
 }
 
@@ -433,40 +549,97 @@ const photosOf = id => photos.filter(p => p.location_id === id && safeUrl(p.url)
 function filtered() {
   const t = $('filterText').value.trim().toLowerCase(), st = $('filterStatus').value;
   return locations.filter(l => (!st || l.status === st) &&
-    (!t || [l.location_name, l.category, l.department].some(v => String(v || '').toLowerCase().includes(t))));
+    (!t || [l.location_name, l.category, l.department, l.floor_info, l.room_info,
+      ...(l.rooms || []).flatMap(r => [r.room_number, r.room_name, r.floor_label])].some(v => String(v || '').toLowerCase().includes(t))));
 }
 function render() {
   $('sTotal').textContent = locations.length;
   $('sActive').textContent = locations.filter(l => l.status !== 'inactive').length;
+  $('sAnimal').textContent = locations.filter(l => ANIMALS.includes(l.category)).length;
   $('sMaint').textContent = locations.filter(l => l.status === 'maintenance' || l.status === 'closed').length;
   $('sOff').textContent = locations.filter(l => l.status === 'inactive').length;
   $('sNoPhoto').textContent = locations.filter(l => !photosOf(l.id).length).length;
 
+  const counts = {};
+  locations.forEach(l => { counts[l.category || 'Other'] = (counts[l.category || 'Other'] || 0) + 1; });
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  $('glance').innerHTML = top.map(([name, n]) =>
+    `<div class="bar-row"><span>${ico(ICON_BY_CAT[name] || 'i-other')}${esc(name)}</span><i style="width:${Math.round(n / top[0][1] * 100)}%"></i><b>${n}</b></div>`).join('')
+    || '<p class="hint">Nothing pinned yet.</p>';
+
   const rows = filtered();
   $('rows').innerHTML = rows.length ? rows.map(l => {
     const mine = photosOf(l.id);
-    const thumb = mine.length ? `<img class="thumb" src="${esc(mine[0].url)}" alt="">` : `<span class="thumb">${ico('i-photo')}</span>`;
+    const rcount = (l.rooms || []).length;
+    const color = `--c:${safeColor(l.marker_color)};--i:${inkFor(l.marker_color)}`;
+    const icon = ico(ICON_BY_CAT[l.category] || 'i-other');
     return `
-    <tr class="${l.status === 'inactive' ? 'off' : ''}">
-      <td data-l="Name"><div class="namecell" data-preview="${l.id}" tabindex="0">${thumb}<div><b>${esc(l.location_name)}</b><small>${esc(l.department || '')} &middot; ${mine.length} photo${mine.length === 1 ? '' : 's'}</small></div></div></td>
-      <td data-l="Category"><span class="cat"><span class="ci" style="--c:${safeColor(l.marker_color)};--i:${inkFor(l.marker_color)}">${ico(ICON_BY_CAT[l.category] || 'i-other')}</span>${esc(l.category || '-')}</span></td>
-      <td data-l="Status"><span class="pill ${esc(l.status)}">${esc(l.status)}</span></td>
-      <td data-l="Updated">${esc(l.updated_at || '-')}</td>
-      <td class="act">
+    <article class="polaroid${l.status === 'inactive' ? ' off' : ''}">
+      <div class="shot" style="${color}" data-preview="${l.id}" tabindex="0">
+        ${mine.length ? `<img src="${esc(mine[0].url)}" alt="">` : `${icon}<small>No photo yet</small>`}
+        <span class="stampmark ${esc(l.status)}">${esc(l.status)}</span>
+      </div>
+      <h3><span class="ci" style="${color}">${icon}</span>${esc(l.location_name)}</h3>
+      <p>${esc(l.category || '-')}${l.department ? ' &middot; ' + esc(l.department) : ''}${l.floor_info ? ' &middot; ' + esc(l.floor_info) : ''}</p>
+      <small>${rcount ? `${rcount} room${rcount === 1 ? '' : 's'} &middot; ` : ''}${mine.length} photo${mine.length === 1 ? '' : 's'} &middot; ${esc(l.updated_at || '-')}</small>
+      <div class="act">
         <button type="button" class="btn ghost sm" data-edit="${l.id}">${ico('i-edit')}Edit</button>
         ${l.status === 'inactive'
           ? `<button type="button" class="btn alt sm" data-restore="${l.id}">${ico('i-restore')}Restore</button>`
           : `<button type="button" class="btn line sm" data-off="${l.id}">${ico('i-off')}Deactivate</button>`}
-      </td>
-    </tr>`;
-  }).join('') : '<tr><td colspan="5">No locations found.</td></tr>';
+      </div>
+    </article>`;
+  }).join('') : '<p class="hint">No locations found.</p>';
 }
 $('filterText').addEventListener('input', render);
 $('filterStatus').addEventListener('change', render);
 $('newBtn').addEventListener('click', () => { resetForm(); setTab('form'); });
+$('quickPlace').addEventListener('click', () => { resetForm(); setTab('form'); });
+$('quickRoom').addEventListener('click', () => {
+  resetForm();
+  const firstBldg = locations.find(l => !ANIMALS.includes(l.category));
+  if (firstBldg) {
+    $('rLocation').value = String(firstBldg.id);
+    $('rBuilding').value = firstBldg.department || firstBldg.location_name;
+    renderRoomsPanel();
+  }
+  setTab('form');
+  $('roomsCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('rFloor').focus();
+});
+$('quickNotice').addEventListener('click', () => setTab('notices'));
+$('quickAnimal').addEventListener('click', () => {
+  const found = categories.find(c => ANIMALS.includes(c.category_name));
+  if (!found) return say('Run animals.sql in phpMyAdmin first to add the animal categories.', true);
+  resetForm(); setTab('form');
+  $('category').value = categories.some(c => c.category_name === 'Campus Cat') ? 'Campus Cat' : found.category_name;
+  $('status').value = 'open';
+  adaptForm();
+});
+
+/* the form changes its wording for animal pins */
+function adaptForm() {
+  const animal = ANIMALS.includes($('category').value), editing = editingId !== null;
+  $('formTitle').textContent = animal ? (editing ? 'Edit Animal Pin' : 'Pin an Animal') : (editing ? 'Edit Location' : 'Add Campus Location');
+  $('nameLabel').textContent = animal ? 'Animal name' : 'Location / pin name';
+  $('name').placeholder = animal ? "Please input the animal's name" : 'Please input the location name';
+  $('name').dataset.msg = animal ? "Please input the animal's name." : 'Please input the location name.';
+  $('deptLabel').textContent = animal ? 'Usually seen at (building / area)' : 'Building / department';
+  $('department').placeholder = animal ? 'e.g. Second Building or Canteen' : 'e.g. Third Building';
+  $('floorLabel').textContent = animal ? 'Floor / level' : 'Floor';
+  $('floor_info').placeholder = animal ? 'e.g. 2nd Floor or Ground Level' : 'e.g. 1st Floor - 5th Floor';
+  $('roomLabel').textContent = animal ? 'Specific spot / room' : 'Room / specific area';
+  $('room_info').placeholder = animal ? "e.g. Female's Restroom or Guardpost" : 'e.g. Rooms 311 - 359 or Behind the stage';
+  $('hoursLabel').textContent = animal ? 'Usual time seen' : 'Opening hours';
+  $('opening_hours').placeholder = animal ? 'e.g. Mornings and lunch time' : 'Mon-Fri 8:00 AM - 5:00 PM';
+  $('animalNote').hidden = !animal;
+  $('roomsCard').hidden = animal;
+  document.querySelectorAll('.placeonly').forEach(el => { el.hidden = animal; });
+}
+$('category').addEventListener('change', adaptForm);
 
 $('exportBtn').addEventListener('click', () => {
-  const cols = ['location_name', 'category', 'department', 'status', 'latitude', 'longitude', 'floor_info', 'opening_hours', 'contact_info'];
+  const cols = ['location_name', 'category', 'department', 'status', 'latitude', 'longitude', 'floor_info', 'room_info', 'opening_hours', 'contact_info'];
   const cell = v => {
     let s = String(v ?? '');
     if (typeof v === 'string' && /^[=+\-@]/.test(s)) s = "'" + s;   // stop spreadsheet formulas
@@ -676,31 +849,135 @@ $('photoGrid').addEventListener('click', async e => {
 });
 
 /* ---------- location form ---------- */
-const FIELDS = ['name', 'category', 'description', 'department', 'floor_info', 'opening_hours', 'contact_info', 'latitude', 'longitude'];
+const FIELDS = ['name', 'category', 'description', 'department', 'floor_info', 'room_info', 'opening_hours', 'contact_info', 'latitude', 'longitude'];
+
+function resetRoomForm(keepParent = false) {
+  editingRoomId = null;
+  const prevLoc = $('rLocation').value;
+  $('roomForm').reset();
+  ['rLocation', 'rFloor', 'rName'].forEach(f => setError($(f), ''));
+  if (editingId) $('rLocation').value = String(editingId);
+  else if (keepParent && prevLoc) $('rLocation').value = prevLoc;
+  const loc = locations.find(l => l.id === Number($('rLocation').value));
+  if (loc) $('rBuilding').value = loc.department || loc.location_name;
+  $('roomSaveLabel').textContent = 'Add Room';
+  $('roomCancelBtn').hidden = true;
+}
+
+function renderRoomsPanel() {
+  const locId = Number($('rLocation').value || editingId || 0);
+  const loc = locations.find(l => l.id === locId);
+  $('roomHint').textContent = loc
+    ? `Managing floors & rooms inside "${loc.location_name}".`
+    : 'Choose an existing building below (or save a new building first) to add specific floors and rooms.';
+  if (!loc) { $('roomList').innerHTML = ''; return; }
+  const rooms = loc.rooms || [];
+  $('roomList').innerHTML = rooms.length ? rooms.map(r => `
+    <div class="rrow">
+      <div>
+        <span class="rbadge">${esc(r.room_number || r.floor_label)}</span>
+        <b>${esc(r.room_name)}</b>
+        <small>${esc(r.floor_label)}${r.building_name ? ' &middot; ' + esc(r.building_name) : ''}${r.room_type ? ' &middot; ' + esc(r.room_type) : ''}${r.notes ? ' &middot; ' + esc(r.notes) : ''}</small>
+      </div>
+      <div class="act">
+        <button type="button" class="btn ghost sm" data-room-edit="${r.id}">${ico('i-edit')}Edit</button>
+        <button type="button" class="btn line sm" data-room-del="${r.id}">${ico('i-trash')}Delete</button>
+      </div>
+    </div>`).join('') : '<p class="hint">No rooms listed inside this building yet.</p>';
+}
+
+$('rLocation').addEventListener('change', () => {
+  const loc = locations.find(l => l.id === Number($('rLocation').value));
+  if (loc && !$('rBuilding').value.trim()) $('rBuilding').value = loc.department || loc.location_name;
+  renderRoomsPanel();
+});
+$('roomCancelBtn').addEventListener('click', () => resetRoomForm(true));
+
+$('roomForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!validate($('roomForm'))) return say('Please fill in the required room fields.', true);
+  const v = id => $(id).value.trim();
+  const payload = {
+    location_id: Number($('rLocation').value),
+    building_name: v('rBuilding'),
+    floor_label: v('rFloor'),
+    room_number: v('rNumber'),
+    room_name: v('rName'),
+    room_type: $('rType').value,
+    notes: v('rNotes'),
+  };
+  $('roomSaveBtn').disabled = true;
+  try {
+    const isNew = editingRoomId === null;
+    const r = isNew ? await send('POST', 'room', payload) : await send('PUT', 'room', { ...payload, id: editingRoomId });
+    say(r.message);
+    const keepLoc = String(payload.location_id);
+    await loadData();
+    $('rLocation').value = keepLoc;
+    resetRoomForm(true);
+    renderRoomsPanel();
+  } catch (err) { fail(err); }
+  $('roomSaveBtn').disabled = false;
+});
+
+$('roomList').addEventListener('click', async e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const loc = locations.find(l => l.id === Number($('rLocation').value));
+  const rm = (loc?.rooms || []).find(r => r.id === Number(b.dataset.roomEdit || b.dataset.roomDel));
+  if (!rm) return;
+  if (b.dataset.roomEdit) {
+    editingRoomId = rm.id;
+    $('rLocation').value = String(rm.location_id);
+    $('rBuilding').value = rm.building_name || loc.department || loc.location_name || '';
+    $('rFloor').value = rm.floor_label || '';
+    $('rNumber').value = rm.room_number || '';
+    $('rName').value = rm.room_name || '';
+    $('rType').value = rm.room_type || '';
+    $('rNotes').value = rm.notes || '';
+    $('roomSaveLabel').textContent = 'Update Room';
+    $('roomCancelBtn').hidden = false;
+    $('rName').focus();
+  } else if (confirm(`Remove "${rm.room_name}"?`)) {
+    try {
+      const keepLoc = String(rm.location_id);
+      say((await request(`${API}?action=room&id=${rm.id}`, { method: 'DELETE' })).message);
+      await loadData();
+      $('rLocation').value = keepLoc;
+      resetRoomForm(true);
+      renderRoomsPanel();
+    } catch (err) { fail(err); }
+  }
+});
 
 function resetForm() {
   editingId = null;
   $('locForm').reset();
   FIELDS.forEach(f => setError($(f), ''));
-  $('formTitle').textContent = 'Add Campus Location';
+  adaptForm();
   $('saveLabel').textContent = 'Save Location';
   $('mapSearch').value = ''; $('mapSearchErr').textContent = ''; showResults([]);
   if (pickMarker) { pickMap.removeLayer(pickMarker); pickMarker = null; }
   $('photoForm').reset(); clearPreview();
   renderPhotos();
+  resetRoomForm(false);
+  renderRoomsPanel();
 }
 function editLocation(l) {
   resetForm();
   editingId = l.id;
   $('name').value = l.location_name;
-  FIELDS.slice(1, 7).forEach(f => { $(f).value = l[f] || ''; });
+  FIELDS.slice(1, 8).forEach(f => { $(f).value = l[f] || ''; });
   $('status').value = l.status;
   $('is_accessible').checked = !!l.is_accessible;
-  $('formTitle').textContent = 'Edit Location';
+  adaptForm();
   $('saveLabel').textContent = 'Update Location';
   setTab('form');
   setCoords(l.latitude, l.longitude);
   renderPhotos();
+  $('rLocation').value = String(l.id);
+  $('rBuilding').value = l.department || l.location_name;
+  renderRoomsPanel();
   scrollTo({ top: 0 });
 }
 $('cancelBtn').addEventListener('click', () => { resetForm(); setTab('places'); say(''); });
@@ -712,7 +989,7 @@ $('locForm').addEventListener('submit', async e => {
   const d = {
     location_name: v('name'), category: v('category'), status: v('status'),
     department: v('department'), description: v('description'),
-    floor_info: v('floor_info'), opening_hours: v('opening_hours'), contact_info: v('contact_info'),
+    floor_info: v('floor_info'), room_info: v('room_info'), opening_hours: v('opening_hours'), contact_info: v('contact_info'),
     is_accessible: $('is_accessible').checked, latitude: v('latitude'), longitude: v('longitude')
   };
   if (!BOUNDS.contains([Number(d.latitude), Number(d.longitude)]) && !confirm('These coordinates are outside the campus area. Save anyway?')) return;
@@ -721,7 +998,7 @@ $('locForm').addEventListener('submit', async e => {
   try {
     const isNew = editingId === null;
     const r = isNew ? await send('POST', 'location', d) : await send('PUT', 'location', { ...d, id: editingId });
-    say(isNew ? `${r.message} You can now add photos.` : r.message);
+    say(isNew ? `${r.message} You can now add photos or rooms.` : r.message);
     await loadData();
     if (isNew) {
       const saved = locations.find(l => l.id === r.id);
@@ -736,7 +1013,7 @@ function toPayload(l, status) {
   return {
     id: l.id, location_name: l.location_name, category: l.category, status,
     department: l.department || '', description: l.description || '', floor_info: l.floor_info || '',
-    opening_hours: l.opening_hours || '', contact_info: l.contact_info || '',
+    room_info: l.room_info || '', opening_hours: l.opening_hours || '', contact_info: l.contact_info || '',
     is_accessible: l.is_accessible, latitude: l.latitude, longitude: l.longitude
   };
 }

@@ -16,7 +16,8 @@ header('X-Content-Type-Options: nosniff');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#9c3d60">
-<title>Campus Mapping System | CvSU Silang</title>
+<title>MeowMap | CvSU Silang Campus Mapping System</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2222%20-2%20156%20156%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2276%22%20r%3D%2276%22%20fill%3D%22%23F8D3DD%22/%3E%3Cg%20stroke%3D%22%233f1d2b%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M50%2062%2046%2018l34%2022q20-7%2040%200l34-22-4%2044c8%2010%2011%2020%209%2031-5%2022-30%2032-59%2032s-54-10-59-32c-2-11%201-21%209-31z%22/%3E%3Cpath%20fill%3D%22%23EA9CAF%22%20stroke%3D%22none%22%20d%3D%22m55%2031%203%2020%2014-9zm90%200-17%2011%2014%209z%22/%3E%3Cpath%20fill%3D%22none%22%20d%3D%22M71%2082q7-9%2014%200M115%2082q7-9%2014%200M91%2097q4%207%209%200%205%207%209%200M32%2084l22%205M33%20104l21-4M168%2084l-22%205M167%20104l-21-4%22/%3E%3Cellipse%20fill%3D%22%23EA9CAF%22%20stroke%3D%22none%22%20cx%3D%2266%22%20cy%3D%2299%22%20rx%3D%229%22%20ry%3D%226%22/%3E%3Cellipse%20fill%3D%22%23EA9CAF%22%20stroke%3D%22none%22%20cx%3D%22134%22%20cy%3D%2299%22%20rx%3D%229%22%20ry%3D%226%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="map.css">
@@ -35,6 +36,7 @@ header('X-Content-Type-Options: nosniff');
     <symbol id="i-canteen" viewBox="0 0 24 24"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7 0 2 1.5 3 3.5 3"/></symbol>
     <symbol id="i-clinic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
     <symbol id="i-facility" viewBox="0 0 24 24"><path d="M4 21V4h10v17M14 9h6v12M2 21h20M8 8h2M8 12h2M8 16h2"/></symbol>
+    <symbol id="i-evacuation" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9.8C7.5 20.5 4 17 4 12V7z"/><path d="M9 12l2 2 4-4"/></symbol>
     <symbol id="i-entrance" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></symbol>
     <symbol id="i-parking" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9.5 17V8h3.5a3 3 0 0 1 0 6H9.5"/></symbol>
     <symbol id="i-restroom" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M9 22v-7H7l2-6h6l2 6h-2v7M12 15v7"/></symbol>
@@ -49,6 +51,7 @@ header('X-Content-Type-Options: nosniff');
     <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></symbol>
     <symbol id="i-center" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.5"/></symbol>
     <symbol id="i-legend" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
     <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></symbol>
@@ -63,6 +66,11 @@ header('X-Content-Type-Options: nosniff');
     <symbol id="l-arrow" viewBox="0 0 24 24"><path d="M12 3l7 18-7-4-7 4z"/></symbol>
     <symbol id="l-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
     <symbol id="l-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="cathead" viewBox="28 3 144 144"><g stroke="#3f1d2b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff" d="M50 62 46 18l34 22q20-7 40 0l34-22-4 44c8 10 11 20 9 31-5 22-30 32-59 32s-54-10-59-32c-2-11 1-21 9-31z"/><path fill="#EA9CAF" stroke="none" d="m55 31 3 20 14-9zm90 0-17 11 14 9z"/><path fill="none" d="M71 82q7-9 14 0M115 82q7-9 14 0M91 97q4 7 9 0 5 7 9 0M32 84l22 5M33 104l21-4M168 84l-22 5M167 104l-21-4"/><ellipse fill="#EA9CAF" stroke="none" cx="66" cy="99" rx="9" ry="6"/><ellipse fill="#EA9CAF" stroke="none" cx="134" cy="99" rx="9" ry="6"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3 15 3 8.8C3 6 5.1 4 7.6 4c1.9 0 3.4 1 4.4 2.6C13 5 14.5 4 16.4 4 18.9 4 21 6 21 8.8 21 15 12 20.5 12 20.5z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-dog" viewBox="0 0 24 24"><path d="M7 6C4 5 2 8 3 13l3 1M17 6c3-1 5 2 4 7l-3 1M7 6q5-3 10 0l1 8c0 4-3 7-6 7s-6-3-6-7zM9.5 11v.5M14.5 11v.5M10.5 15h3L12 17z"/></symbol>
     <!-- original mascot: campus cat holding a map -->
     <symbol id="mascot" viewBox="0 0 200 190">
       <g stroke="#3f1d2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
@@ -72,7 +80,7 @@ header('X-Content-Type-Options: nosniff');
         <path fill="#EA9CAF" stroke="none" d="m55 31 3 20 14-9zm90 0-17 11 14 9z"/>
         <path fill="none" d="M71 82q7-9 14 0M115 82q7-9 14 0M91 97q4 7 9 0 5 7 9 0M32 84l22 5M33 104l21-4M168 84l-22 5M167 104l-21-4"/>
         <ellipse fill="#EA9CAF" stroke="none" cx="66" cy="99" rx="9" ry="6"/><ellipse fill="#EA9CAF" stroke="none" cx="134" cy="99" rx="9" ry="6"/>
-        <path fill="#C2DC80" d="m58 128 28 8 28-8 28 8v40l-28-8-28 8-28-8z"/>
+        <path fill="#F8D3DD" d="m58 128 28 8 28-8 28 8v40l-28-8-28 8-28-8z"/>
         <path fill="none" d="M86 136v40M114 128v40"/>
         <path fill="none" stroke="#9c3d60" stroke-dasharray="2 10" d="M68 160q20-22 34-6t30-12"/>
         <circle fill="#fff" cx="58" cy="150" r="10"/><circle fill="#fff" cx="142" cy="154" r="10"/>
@@ -82,14 +90,13 @@ header('X-Content-Type-Options: nosniff');
 </svg>
 
 <header class="top">
-  <div class="logo"><svg viewBox="30 5 140 135" aria-hidden="true"><use href="#mascot"/></svg></div>
+  <div class="logo"><svg aria-hidden="true"><use href="#cathead"/></svg></div>
   <div>
-    <h1>Campus Mapping System</h1>
-    <p>Cavite State University &middot; Silang Campus</p>
+    <h1><span class="brand">Meow<b>Map</b></span><span class="tagline">Campus Mapping System<em> &middot; CvSU Silang</em></span></h1>
   </div>
   <span class="spacer"></span>
+  <button type="button" class="pillbtn stoptalk" id="stopTalk" hidden><svg class="ico"><use href="#i-x"/></svg><span>Stop talking</span></button>
   <button type="button" class="pillbtn" id="voiceToggle" aria-pressed="false"><svg class="ico"><use id="voiceIcon" href="#i-mute"/></svg><span id="voiceLabel">Voice off</span></button>
-  <a class="pillbtn" href="admin.php"><svg class="ico"><use href="#i-lock"/></svg><span>Staff</span></a>
 </header>
 
 <div class="app">
@@ -104,7 +111,19 @@ header('X-Content-Type-Options: nosniff');
       <section class="hero">
         <h2 class="bouncy" aria-label="Where to?"><b><span>W</span><span>h</span><span>e</span><span>r</span><span>e</span></b><b><span>t</span><span>o</span><span>?</span></b></h2>
         <p>Your campus cat knows the way.</p>
-        <svg class="mascot" aria-hidden="true"><use href="#mascot"/></svg>
+        <svg class="mascot" id="heroCat" viewBox="0 0 200 190" aria-hidden="true"><g stroke="#3f1d2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path class="tail" fill="none" d="M146 150c30 6 44-18 33-38-6-10 3-20 11-14"/>
+        <path fill="#fff" d="M62 112c-14 16-18 40-14 62h24l8-14h38l8 14h24c4-22 0-46-14-62z"/>
+        <path fill="#fff" d="M50 62 46 18l34 22q20-7 40 0l34-22-4 44c8 10 11 20 9 31-5 22-30 32-59 32s-54-10-59-32c-2-11 1-21 9-31z"/>
+        <path fill="#EA9CAF" stroke="none" d="m55 31 3 20 14-9zm90 0-17 11 14 9z"/>
+        <path fill="none" d="M91 97q4 7 9 0 5 7 9 0M32 84l22 5M33 104l21-4M168 84l-22 5M167 104l-21-4"/>
+        <path class="eyes" fill="none" d="M71 82q7-9 14 0M115 82q7-9 14 0"/>
+        <ellipse fill="#EA9CAF" stroke="none" cx="66" cy="99" rx="9" ry="6"/><ellipse fill="#EA9CAF" stroke="none" cx="134" cy="99" rx="9" ry="6"/>
+        <path fill="#F8D3DD" d="m58 128 28 8 28-8 28 8v40l-28-8-28 8-28-8z"/>
+        <path fill="none" d="M86 136v40M114 128v40"/>
+        <path fill="none" stroke="#9c3d60" stroke-dasharray="2 10" d="M68 160q20-22 34-6t30-12"/>
+        <circle fill="#fff" cx="58" cy="150" r="10"/><circle fill="#fff" cx="142" cy="154" r="10"/>
+      </g></svg>
         <span class="sticker">let's go!</span>
         <button type="button" class="banner" id="heroSearch"><svg class="ico"><use href="#i-search"/></svg>Search a place</button>
       </section>
@@ -115,6 +134,10 @@ header('X-Content-Type-Options: nosniff');
         <div><b>Explorer stamps</b><span id="stampCount">0/7</span></div>
         <p id="stampNote">Open 7 different places to fill your card.</p>
         <div class="stamps" id="stamps"></div>
+        <div class="awardbtns" id="awardBtns" hidden>
+          <button type="button" id="awardShow">See my award</button>
+          <button type="button" id="awardReset">Start a new card</button>
+        </div>
       </section>
 
       <section class="panel" aria-live="polite">
@@ -123,7 +146,7 @@ header('X-Content-Type-Options: nosniff');
       </section>
 
       <section class="panel" id="savedPanel" hidden>
-        <h3><svg class="ico"><use href="#i-star"/></svg>Saved &amp; Recent</h3>
+        <h3><svg class="ico"><use href="#i-heart"/></svg>My Places</h3>
         <div id="saved" class="list"></div>
       </section>
 
@@ -174,20 +197,20 @@ header('X-Content-Type-Options: nosniff');
       </section>
     </div>
 
-    <p class="privacy">Your GPS position is not saved by this system. Directions send the start and end points to the OpenStreetMap routing service. Voice input uses your browser's speech service.</p>
     <nav class="tabs" aria-label="Panels">
-      <button type="button" data-tab="explore" class="on"><svg class="ico"><use href="#i-logo"/></svg>Explore</button>
-      <button type="button" data-tab="route"><svg class="ico"><use href="#i-route"/></svg>Go</button>
-      <button type="button" data-tab="alerts"><svg class="ico"><use href="#i-flag"/></svg>News <b id="noticeBadge" class="badge" hidden></b></button>
+      <button type="button" data-tab="explore" class="on"><svg class="ico"><use href="#l-paw"/></svg>Explore</button>
+      <button type="button" data-tab="route"><svg class="ico"><use href="#l-walk"/></svg>Go</button>
+      <button type="button" data-tab="alerts"><svg class="ico"><use href="#i-bell"/></svg>News <b id="noticeBadge" class="badge" hidden></b></button>
     </nav>
   </aside>
 
   <main class="stage">
     <div id="map" role="application" aria-label="Interactive map of CvSU Silang Campus"></div>
 
+    <div class="mapbar">
     <form class="float-search" id="searchForm" role="search" novalidate>
       <svg class="ico"><use href="#i-search"/></svg>
-      <input id="search" type="text" placeholder="Where to? e.g. library, gym, CR" aria-label="Where to? Search a campus place" autocomplete="off">
+      <input id="search" type="text" placeholder="Where to? e.g. 315, library, clinic, evacuation" aria-label="Where to? Search a campus place" autocomplete="off">
       <button type="button" class="mic" id="micBtn" aria-label="Search by voice" title="Search by voice"><svg class="ico"><use href="#i-mic"/></svg></button>
       <button type="submit" class="go">Go</button>
       <small class="err" id="searchErr" role="alert"></small>
@@ -195,15 +218,28 @@ header('X-Content-Type-Options: nosniff');
     </form>
 
     <nav class="chips" id="chips" aria-label="Filter places by category"></nav>
+    </div>
 
     <div class="tools">
       <button type="button" id="recenterBtn" title="Recenter on campus" aria-label="Recenter map"><svg class="ico"><use href="#i-center"/></svg></button>
+      <button type="button" id="layersBtn" title="Map style and building outlines" aria-label="Map style and building outlines" aria-expanded="false"><svg class="ico"><use href="#i-layers"/></svg></button>
       <button type="button" id="gpsButton" title="My current location" aria-label="My current location"><svg class="ico"><use href="#i-gps"/></svg></button>
+      <button type="button" id="evacBtn" title="Evacuation area and exit lines" aria-label="Show evacuation area and exit lines" aria-pressed="false"><svg class="ico"><use href="#i-evacuation"/></svg></button>
       <button type="button" id="locatorBtn" title="Choose locator design" aria-label="Choose locator design" aria-expanded="false"><svg class="ico"><use id="locatorIcon" href="#l-cat"/></svg></button>
       <button type="button" id="voiceBtn" title="Choose voice" aria-label="Choose voice" aria-expanded="false"><svg class="ico"><use href="#i-sound"/></svg></button>
       <button type="button" id="legendBtn" title="Map legend" aria-label="Map legend" aria-expanded="false"><svg class="ico"><use href="#i-legend"/></svg></button>
     </div>
 
+    <div class="evac-key" id="evacKey" hidden>
+      <div><span class="evac-sym area"></span><b>Evacuation Area</b></div>
+      <div><span class="evac-sym line"></span><b>Exit Line to Evacuation Area</b></div>
+      <button type="button" id="evacClose" aria-label="Hide evacuation lines"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+
+    <div class="popbox" id="layerBox" hidden>
+      <h4>Map style</h4>
+      <div class="choices two" id="baseChoices"></div>
+    </div>
     <div class="popbox" id="locatorBox" hidden>
       <h4>My locator design</h4>
       <div class="choices" id="locatorChoices"></div>
@@ -238,6 +274,15 @@ header('X-Content-Type-Options: nosniff');
   <button type="button" id="lbClose" aria-label="Close photo"><svg class="ico"><use href="#i-x"/></svg></button>
   <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
 </div>
+
+<dialog id="awardDialog" class="award" aria-labelledby="awardTitle">
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <div id="awardCat"></div>
+  <small>Achievement unlocked</small>
+  <h3 id="awardTitle">Card full! You are a campus explorer!</h3>
+  <p>You visited 7 places on MeowMap. Meow-velous!</p>
+  <button type="button" class="btn" id="awardClose">Yay!</button>
+</dialog>
 
 <dialog id="reportDialog">
   <form id="reportForm" novalidate>
@@ -280,9 +325,12 @@ const canHover = window.matchMedia('(hover:hover)').matches;
 const ICON_BY_CAT = {
   'Office':'i-office', 'Classroom':'i-classroom', 'Laboratory':'i-laboratory',
   'Computer Laboratory':'i-computer', 'Library':'i-library', 'Gymnasium':'i-gym',
-  'Canteen':'i-canteen', 'Clinic':'i-clinic', 'Facility':'i-facility',
-  'Entrance':'i-entrance', 'Parking':'i-parking', 'Restroom':'i-restroom', 'Other':'i-other'
+  'Canteen':'i-canteen', 'Clinic':'i-clinic', 'Facility':'i-facility', 'Evacuation':'i-evacuation',
+  'Entrance':'i-entrance', 'Parking':'i-parking', 'Restroom':'i-restroom', 'Other':'i-other',
+  'Campus Cat':'l-cat', 'Campus Dog':'i-dog', 'Other Animal':'l-paw'
 };
+const ANIMALS = ['Campus Cat', 'Campus Dog', 'Other Animal'];
+const isAnimal = l => ANIMALS.includes(l.category);
 const LOCATORS = { cat:'Cat', walk:'Walker', paw:'Paw', arrow:'Arrow', pin:'Pin', dot:'Dot' };
 const iconId = cat => ICON_BY_CAT[cat] || 'i-other';
 const svg = id => `<svg class="ico"><use href="#${id}"/></svg>`;
@@ -299,7 +347,18 @@ function inkFor(color) {
 }
 const colorVars = c => `--c:${safeColor(c)};--i:${inkFor(c)}`;
 const safeUrl = u => /^uploads\/[A-Za-z0-9._-]+$/.test(u || '') ? u : '';
-const setMsg = t => { $('message').textContent = t || ''; };
+let msgTimer = null, msgFade = null;
+function setMsg(t) {
+  const m = $('message');
+  clearTimeout(msgTimer); clearTimeout(msgFade);
+  m.classList.remove('fade');
+  m.textContent = t || '';
+  if (!t) return;
+  msgTimer = setTimeout(() => {              // fade out after 5 seconds
+    m.classList.add('fade');
+    msgFade = setTimeout(() => { m.textContent = ''; m.classList.remove('fade'); }, 600);
+  }, 5000);
+}
 const fmtDist = d => d < 1000 ? `${Math.round(d)} m` : `${(d / 1000).toFixed(2)} km`;
 const fmtMin = d => `${Math.max(1, Math.round(d / WALK_MPS / 60))} min`;
 const store = {
@@ -325,10 +384,22 @@ const map = L.map('map', {
   maxBounds: BOUNDS.pad(0.6), maxBoundsViscosity: 0.85, zoomControl: false
 });
 L.control.zoom({ position: 'bottomright' }).addTo(map);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxNativeZoom: 19, maxZoom: 20,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &middot; <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>'
-}).addTo(map);
+const TILES = {
+  street: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxNativeZoom: 19, maxZoom: 20,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &middot; <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>'
+  }),
+  // Esri World Imagery: real roofs and pathways. If tiles show "data not yet available" when
+  // zoomed in, lower maxNativeZoom to 18 (the map then enlarges the 18 tiles instead).
+  satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    maxNativeZoom: 19, maxZoom: 20,
+    attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community'
+  })
+};
+let baseName = store.get('basemap', 'street');
+if (!TILES[baseName]) baseName = 'street';
+TILES[baseName].addTo(map);
+map.getContainer().classList.toggle('sat', baseName === 'satellite');
 
 /* ---------- state ---------- */
 let categories = [], locations = [], filter = '', selected = null;
@@ -343,22 +414,43 @@ if (!LOCATORS[locator]) locator = 'cat';
 const photosBy = new Map(), markerById = new Map(), crowdBy = new Map();
 
 const byId = id => locations.find(l => l.id === Number(id));
+const roomById = (loc, rid) => (loc?.rooms || []).find(r => r.id === Number(rid)) || null;
 const pos = l => [l.latitude, l.longitude];
 const crowdOf = l => crowdBy.get(l.id)?.level || '';
+const inFilter = l => !filter || (filter === '__animals'
+  ? isAnimal(l)
+  : (l.category === filter || (l.rooms || []).some(r => r.room_type === filter)));
 const visible = () => locations.filter(l =>
-  (!filter || l.category === filter) && (!$('accessibleOnly').checked || l.is_accessible));
+  inFilter(l) && (!$('accessibleOnly').checked || l.is_accessible));
 
 /* ---------- voice ---------- */
+const talks = 'speechSynthesis' in window;
+let utterance = null, speakTimer = null, lastSaid = '', lastSaidAt = 0, activeRec = null;
+
+function stopSpeaking() {
+  clearTimeout(speakTimer);
+  utterance = null;
+  if (talks) speechSynthesis.cancel();
+  $('stopTalk').hidden = true;
+}
 function speak(text, force = false) {
-  if ((!voiceOn && !force) || !('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
+  if ((!voiceOn && !force) || !talks || activeRec) return;                     // never talk while listening
+  if (!force && text === lastSaid && Date.now() - lastSaidAt < 8000) return;   // no repeating
+  lastSaid = text; lastSaidAt = Date.now();
+  stopSpeaking();
   const u = new SpeechSynthesisUtterance(text);
   const chosen = speechSynthesis.getVoices().find(v => v.name === voiceName);
   if (chosen) u.voice = chosen;
   u.lang = chosen ? chosen.lang : 'en-US';
   u.rate = voiceRate;
-  speechSynthesis.speak(u);
+  u.onend = u.onerror = () => { if (utterance === u) $('stopTalk').hidden = true; };
+  utterance = u;
+  // some browsers stay silent if speak() runs immediately after cancel()
+  speakTimer = setTimeout(() => { $('stopTalk').hidden = false; speechSynthesis.speak(u); }, 120);
 }
+$('stopTalk').addEventListener('click', stopSpeaking);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') stopSpeaking(); });
+window.addEventListener('pagehide', stopSpeaking);
 
 /* Browsers do not say if a voice is female, so we recognise common female voice names. */
 const FEMALE = /female|zira|hazel|susan|aria|jenny|michelle|libby|sonia|natasha|clara|neerja|rosa|blessica|samantha|victoria|karen|moira|tessa|veena|fiona|google us english/i;
@@ -399,28 +491,59 @@ function renderVoice() {
 }
 $('voiceToggle').addEventListener('click', () => {
   voiceOn = !voiceOn; store.set('voice', voiceOn); renderVoice();
-  if (voiceOn) speak('Voice guide is on.');
-  else if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (voiceOn) speak('Voice guide is on.', true);
+  else stopSpeaking();
 });
 
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const MIC_ERRORS = {
+  'not-allowed':'Microphone permission was denied. Allow it from the address bar.',
+  'service-not-allowed':'This browser blocked voice search. Try Chrome or Edge.',
+  'audio-capture':'No microphone was found.',
+  'network':'Voice search needs an internet connection. If you are online, try Chrome or Edge.',
+  'no-speech':'I did not hear anything. Tap the mic and speak.'
+};
 $('micBtn').addEventListener('click', () => {
   if (!Recognition) return setMsg('Voice search is not supported by this browser. Try Chrome or Edge.');
+  if (activeRec) return activeRec.abort();          // tap again to cancel
+  stopSpeaking();                                   // so the mic does not hear the guide
   const rec = new Recognition();
   rec.lang = 'en-PH';
-  rec.onstart = () => { $('micBtn').classList.add('live'); setMsg('Listening... say a place, e.g. "take me to the library".'); };
-  rec.onend = () => $('micBtn').classList.remove('live');
-  rec.onerror = e => setMsg(e.error === 'not-allowed' ? 'Microphone permission was denied.' : 'I did not catch that. Please try again.');
-  rec.onresult = e => handleVoice(e.results[0][0].transcript);
-  try { rec.start(); } catch { setMsg('Voice search is already running.'); }
+  rec.interimResults = true;
+  rec.maxAlternatives = 3;
+  let heard = [], failed = '', timer = null;
+  rec.onstart = () => {
+    $('micBtn').classList.add('live');
+    setMsg('Listening... say a place, e.g. "take me to the library".');
+    timer = setTimeout(() => rec.stop(), 8000);     // never listen forever
+  };
+  rec.onresult = e => {
+    const last = e.results[e.results.length - 1];
+    heard = Array.from(last, a => a.transcript);
+    $('search').value = heard[0];                   // show the words while you speak
+    if (last.isFinal) rec.stop();
+  };
+  rec.onerror = e => { failed = e.error; };
+  rec.onend = () => {
+    clearTimeout(timer);
+    activeRec = null;
+    $('micBtn').classList.remove('live');
+    if (heard.length) { setMsg(`Heard: "${heard[0]}"`); handleVoice(heard.find(h => findMatches(cleanSpeech(h)).length) || heard[0]); }
+    else if (failed !== 'aborted') setMsg(MIC_ERRORS[failed || 'no-speech'] || 'I did not catch that. Please try again.');
+    else setMsg('');
+  };
+  activeRec = rec;
+  try { rec.start(); } catch { activeRec = null; setMsg('Voice search could not start. Please try again.'); }
 });
+
+const cleanSpeech = text => text.toLowerCase().replace(/[.?!]/g, '').trim()
+  .replace(/^(please )?(where is|where's|take me to|go to|directions to|navigate to|route to|how do i get to|find|search|show me|show)\s+/, '')
+  .replace(/^(the|a|an)\s+/, '');
 
 function handleVoice(heard) {
   const said = heard.toLowerCase().replace(/[.?!]/g, '').trim();
   const wantsRoute = /\b(take me|go to|directions|navigate|route|how do i get)\b/.test(said);
-  const term = said
-    .replace(/^(please )?(where is|where's|take me to|go to|directions to|navigate to|route to|how do i get to|find|search|show me|show)\s+/, '')
-    .replace(/^(the|a|an)\s+/, '');
+  const term = cleanSpeech(heard);
   const near = term.match(/^(nearest|closest)\s+(.+)/);
   $('search').value = near ? near[2] : term;
   if (near) return nearest(near[2]);
@@ -431,36 +554,73 @@ function handleVoice(heard) {
 }
 
 /* ---------- search ---------- */
-const SYNONYMS = { cr:'restroom', toilet:'restroom', comfort:'restroom', 'comfort room':'restroom', food:'canteen', cafeteria:'canteen', comlab:'computer', gym:'gymnasium', nurse:'clinic' };
-function findMatches(raw) {
+const SYNONYMS = {
+  cr:'restroom', toilet:'restroom', comfort:'restroom', 'comfort room':'restroom',
+  food:'canteen', cafeteria:'canteen', toge:'canteen',
+  comlab:'computer', gym:'gymnasium', nurse:'clinic',
+  cat:'campus cat', cats:'campus cat', dog:'campus dog', dogs:'campus dog', chicken:'other animal',
+  evac:'evacuation', evacuate:'evacuation', emergency:'evacuation', assembly:'evacuation',
+  osas:'student affairs', csg:'central student government', avr:'audio and visual',
+  hrm:'hrm laboratory', psych:'psychology', ted:'ted faculty', yes:'young educators',
+  rotc:'rotc', gad:'gender and development', qa:'quality assurance', hostel:'hostel'
+};
+function findMatchEntries(raw) {
   const term = raw.trim().toLowerCase();
   if (!term) return [];
   const alt = SYNONYMS[term];
-  return locations.map(l => {
+  const entries = [];
+  locations.forEach(l => {
     const name = l.location_name.toLowerCase();
-    const text = [l.location_name, l.department, l.category, l.description, l.floor_info].join(' ').toLowerCase();
+    const roomText = (l.rooms || []).map(r => [r.room_number, r.room_name, r.floor_label, r.room_type, r.notes].join(' ')).join(' ');
+    const text = [l.location_name, l.department, l.category, l.description, l.floor_info, l.room_info, roomText].join(' ').toLowerCase();
     let score = 0;
     if (name === term) score = 100;
     else if (name.startsWith(term)) score = 80;
     else if (name.includes(term)) score = 60;
     else if (alt && String(l.category).toLowerCase().includes(alt)) score = 50;
-    else if (term.length > 2 && text.includes(term)) score = 30;
+    else if (term.length > 1 && text.includes(term)) score = 25;
     else if (alt && text.includes(alt)) score = 20;
-    return { l, score };
-  }).filter(x => x.score).sort((a, b) => b.score - a.score).map(x => x.l);
-}
+    if (score) entries.push({ l, room: null, score });
 
-function itemHtml(l) {
+    (l.rooms || []).forEach(r => {
+      const num = String(r.room_number || '').toLowerCase();
+      const rname = String(r.room_name || '').toLowerCase();
+      const rtext = [r.building_name, r.floor_label, r.room_number, r.room_name, r.room_type, r.notes].join(' ').toLowerCase();
+      let rscore = 0;
+      if (num && num === term) rscore = 98;
+      else if (rname === term) rscore = 96;
+      else if (rname.startsWith(term) || (num && num.startsWith(term))) rscore = 84;
+      else if (rname.includes(term)) rscore = 68;
+      else if (alt && (rname.includes(alt) || String(r.room_type || '').toLowerCase().includes(alt))) rscore = 55;
+      else if (term.length > 2 && rtext.includes(term)) rscore = 35;
+      if (rscore) entries.push({ l, room: r, score: rscore });
+    });
+  });
+  return entries.sort((a, b) => b.score - a.score);
+}
+const findMatches = raw => {
+  const seen = new Set(), out = [];
+  findMatchEntries(raw).forEach(e => { if (!seen.has(e.l.id)) { seen.add(e.l.id); out.push(e.l); } });
+  return out;
+};
+
+function itemHtml(l, room = null) {
   const crowd = crowdOf(l);
-  return `<button type="button" data-id="${l.id}" class="${selected?.id === l.id ? 'sel' : ''}">` +
-    `<span class="mini" style="${colorVars(l.marker_color)}">${svg(iconId(l.category))}</span>` +
-    `<span class="grow">${esc(l.location_name)}<small>${esc(l.department || l.category || '')}</small></span>` +
+  const title = room ? `${room.room_number ? room.room_number + ' - ' : ''}${room.room_name}` : l.location_name;
+  const sub = room
+    ? `${l.location_name} \u00b7 ${room.floor_label}`
+    : `${l.department || l.category || ''}${l.rooms?.length ? ` \u00b7 ${l.rooms.length} rooms` : ''}`;
+  const cat = room?.room_type || l.category;
+  return `<button type="button" data-id="${l.id}"${room ? ` data-room="${room.id}"` : ''} class="${selected?.id === l.id && !room ? 'sel' : ''}">` +
+    `<span class="mini" style="${colorVars(l.marker_color)}">${svg(iconId(cat))}</span>` +
+    `<span class="grow">${esc(title)}<small>${esc(sub)}</small></span>` +
+    (favorites.includes(l.id) ? '<svg class="ico heart" role="img" aria-label="Saved"><use href="#i-heart"/></svg>' : '') +
     (crowd ? `<span class="tag ${crowd}">${crowd}</span>` : '') + '</button>';
 }
 
 function renderSuggest() {
-  const found = findMatches($('search').value).slice(0, 6);
-  $('suggest').innerHTML = found.map(itemHtml).join('');
+  const found = findMatchEntries($('search').value).slice(0, 8);
+  $('suggest').innerHTML = found.map(e => itemHtml(e.l, e.room)).join('');
   $('suggest').hidden = !found.length;
 }
 $('search').addEventListener('input', () => {
@@ -480,11 +640,12 @@ $('searchForm').addEventListener('submit', e => {
   e.preventDefault();
   const term = $('search').value.trim();
   if (!term) return searchError('Please input a place name.');
-  const found = findMatches(term);
-  if (!found.length) return searchError('No match found. Try "library", "gym" or "CR".');
+  const found = findMatchEntries(term);
+  if (!found.length) return searchError('No match found. Try "library", "gym", "315", or "evacuation".');
   $('suggest').hidden = true;
   if (found.length > 1) setMsg(`${found.length} matches. Showing the best one.`);
-  showDetails(found[0]);
+  const best = found[0];
+  showDetails(best.l, true, best.room);
 });
 
 /* Any list of places: click selects it, hover shows its photo. */
@@ -494,7 +655,8 @@ $('searchForm').addEventListener('submit', e => {
     if (!b) return;
     const loc = byId(b.dataset.id);
     if (!loc) return;
-    $('suggest').hidden = true; hideHover(); showDetails(loc);
+    const room = b.dataset.room ? roomById(loc, b.dataset.room) : null;
+    $('suggest').hidden = true; hideHover(); showDetails(loc, true, room);
   });
   const over = e => {
     const b = e.target.closest('[data-id]');
@@ -529,7 +691,7 @@ function pinIcon(loc, isSel) {
   const size = isSel ? 44 : 32, crowd = crowdOf(loc);
   return L.divIcon({
     className: '',
-    html: `<span class="pin${isSel ? ' sel' : ''}" style="${colorVars(loc.marker_color)};width:${size}px;height:${size}px">${svg(iconId(loc.category))}` +
+    html: `<span class="pin${isSel ? ' sel' : ''}${isAnimal(loc) ? ' animal' : ''}" style="${colorVars(loc.marker_color)};width:${size}px;height:${size}px">${svg(iconId(loc.category))}` +
       (crowd && crowd !== 'quiet' ? `<i class="dot ${crowd}"></i>` : '') + '</span>',
     iconSize: [size, size], iconAnchor: [size / 2, size / 2]
   });
@@ -557,61 +719,110 @@ function renderChips() {
 function renderLegend() {
   $('legend').innerHTML = '<h4>Legend</h4>' + categories.map(c =>
     `<div><span class="sw" style="${colorVars(c.marker_color)}">${svg(iconId(c.category_name))}</span>${esc(c.category_name)}</div>`).join('') +
+    '<div><span class="evac-sym area"></span>Evacuation Area</div>' +
+    '<div><span class="evac-sym line"></span>Exit Line to Evacuation Area</div>' +
     '<div><span class="tag moderate">moderate</span><span class="tag crowded">crowded</span></div>';
 }
 function renderList() {
   const rows = visible();
   $('total').textContent = `(${rows.length})`;
   $('list').innerHTML = rows.length ? rows.map(itemHtml).join('') : '<span class="empty">No places match this filter.</span>';
-  const saved = [...new Set([...favorites, ...recent])].map(byId).filter(Boolean).slice(0, 8);
-  $('savedPanel').hidden = !saved.length;
-  $('saved').innerHTML = saved.map(itemHtml).join('');
+  const saved = favorites.map(byId).filter(Boolean);
+  const seen = recent.filter(id => !favorites.includes(id)).map(byId).filter(Boolean);
+  $('savedPanel').hidden = !saved.length && !seen.length;
+  $('saved').innerHTML =
+    (saved.length ? `<h4 class="sub fav">${svg('i-heart')}Saved (${saved.length})</h4>` + saved.map(itemHtml).join('') : '') +
+    (seen.length ? `<h4 class="sub">${svg('i-clock')}Recently viewed</h4>` + seen.map(itemHtml).join('') : '');
 }
 $('chips').addEventListener('click', e => {
   const b = e.target.closest('[data-filter]');
   if (!b) return;
   filter = b.dataset.filter;
-  if (selected && filter && selected.category !== filter) clearSelection();
+  if (selected && !inFilter(selected)) clearSelection();
   renderChips(); renderMarkers(); renderList();
+  if (filter === 'Evacuation') toggleEvacuation(true);
 });
 $('accessibleOnly').addEventListener('change', () => { renderMarkers(); renderList(); });
 
 /* ---------- nearest shortcuts ---------- */
-const QUICK = [['Restroom','Nearest CR'], ['Canteen','Canteen'], ['Library','Library'], ['Clinic','Clinic'], ['Gymnasium','Gym'], ['Parking','Parking']];
-$('quick').innerHTML = QUICK.map(([c, label]) => `<button type="button" data-cat="${c}">${svg(iconId(c))}${label}</button>`).join('');
+const QUICK = [
+  ['Evacuation','Evacuation'], ['Clinic','Clinic'], ['Library','Library'],
+  ['Canteen','Canteen'], ['Gymnasium','Gym'], ['Restroom','Nearest CR'],
+  ['Parking','Parking'], ['Entrance','Gate'], ['__animals','Animals']
+];
+$('quick').innerHTML = QUICK.map(([c, label]) => `<button type="button" data-cat="${c}">${svg(c === '__animals' ? 'l-cat' : iconId(c))}${label}</button>`).join('');
 $('quick').addEventListener('click', e => {
   const b = e.target.closest('[data-cat]');
-  if (b) nearest(b.dataset.cat);
+  if (!b) return;
+  if (b.dataset.cat === '__animals') showAnimals();
+  else nearest(b.dataset.cat);
 });
+function showAnimals() {
+  const found = locations.filter(isAnimal);
+  if (!found.length) return setMsg('No animals are pinned yet.');
+  clearSelection(); clearRoute();
+  filter = '__animals';
+  renderChips(); renderMarkers(); renderList();
+  if (isMobile()) setSheet(false);
+  map.fitBounds(L.latLngBounds(found.map(pos)).pad(0.3), { maxZoom: 19 });
+  setMsg(`${found.length} animal pin(s) on the map. Tap "All" to show every place.`);
+}
 function nearest(word) {
   const w = word.trim().toLowerCase(), key = SYNONYMS[w] || w;
-  let found = locations.filter(l => String(l.category).toLowerCase() === key);
-  if (!found.length) found = findMatches(word);
-  found = found.filter(l => l.status !== 'closed' && (!$('accessibleOnly').checked || l.is_accessible));
+  let found = locations.map(l => {
+    if (String(l.category).toLowerCase() === key) return { l, room: null };
+    const rm = (l.rooms || []).find(r =>
+      String(r.room_type || '').toLowerCase() === key || String(r.room_name || '').toLowerCase().includes(key));
+    return rm ? { l, room: rm } : null;
+  }).filter(Boolean);
+  if (!found.length) found = findMatchEntries(word).map(e => ({ l: e.l, room: e.room }));
+  found = found.filter(e => e.l.status !== 'closed' && (!$('accessibleOnly').checked || e.l.is_accessible));
   if (!found.length) return setMsg(`No open "${word}" found.`);
   const from = userPos && BOUNDS.pad(0.6).contains(userPos) ? userPos : CIRCLE;
-  const rank = l => distanceM(from, pos(l)) + (crowdOf(l) === 'crowded' ? 150 : 0);
+  const rank = e => distanceM(from, pos(e.l)) + (crowdOf(e.l) === 'crowded' ? 150 : 0);
   found.sort((a, b) => rank(a) - rank(b));
-  showDetails(found[0]);
-  const text = `${found[0].location_name} is the best nearby choice, about ${fmtDist(distanceM(from, pos(found[0])))} from ${from === CIRCLE ? 'the campus circle' : 'you'}.`;
+  const best = found[0];
+  showDetails(best.l, true, best.room);
+  const label = best.room ? `${best.room.room_name} (${best.l.location_name}, ${best.room.floor_label})` : best.l.location_name;
+  const text = `${label} is the best nearby choice, about ${fmtDist(distanceM(from, pos(best.l)))} from ${from === CIRCLE ? 'the campus circle' : 'you'}.`;
   setMsg(text); speak(text);
 }
 
 /* ---------- explorer stamp card ---------- */
 const STAMP_GOAL = 7;
 let stamps = store.get('stamps', []);
-function renderStamps() {
+function renderStamps(fresh = false) {
   const n = Math.min(stamps.length, STAMP_GOAL);
   $('stampCount').textContent = `${n}/${STAMP_GOAL}`;
-  $('stamps').innerHTML = Array.from({ length: STAMP_GOAL }, (_, i) => `<span class="${i < n ? 'got' : ''}">${svg('l-paw')}</span>`).join('');
-  if (n === STAMP_GOAL) $('stampNote').textContent = 'Card full! You are a campus explorer.';
+  $('stamps').innerHTML = Array.from({ length: STAMP_GOAL }, (_, i) =>
+    `<span class="${i < n ? 'got' : ''}${fresh && i === n - 1 ? ' fresh' : ''}">${svg('l-paw')}</span>`).join('');
+  const full = n === STAMP_GOAL;
+  $('stampNote').textContent = full ? 'Card full! You are a campus explorer!' : `Open ${STAMP_GOAL - n} more place(s) to fill your card.`;
+  $('awardBtns').hidden = !full;
 }
 function addStamp(id) {
-  if (stamps.includes(id)) return;
+  if (stamps.includes(id) || stamps.length >= STAMP_GOAL) return;
   stamps.push(id);
   store.set('stamps', stamps);
-  renderStamps();
+  renderStamps(true);
+  if (stamps.length === STAMP_GOAL) setTimeout(showAward, 700);
+  else setMsg(`New paw stamp! ${stamps.length}/${STAMP_GOAL}`);
 }
+function showAward() {
+  if ($('awardDialog').open) return;
+  const cat = $('heroCat').cloneNode(true);       // the "Where to?" cat celebrates
+  cat.removeAttribute('id');
+  cat.setAttribute('class', 'mascot party');
+  $('awardCat').replaceChildren(cat);
+  const colors = ['#F8D3DD', '#EA9CAF', '#D56989', '#9c3d60'];
+  $('confetti').innerHTML = Array.from({ length: 28 }, (_, i) =>
+    `<i style="left:${(i * 37) % 100}%;background:${colors[i % 4]};animation-delay:${(i % 9) / 8}s"></i>`).join('');
+  $('awardDialog').showModal();
+  speak('Card full! You are a campus explorer!');
+}
+$('awardClose').addEventListener('click', () => $('awardDialog').close());
+$('awardShow').addEventListener('click', showAward);
+$('awardReset').addEventListener('click', () => { stamps = []; store.set('stamps', stamps); renderStamps(); });
 $('heroSearch').addEventListener('click', () => { if (isMobile()) setSheet(false); $('search').focus(); });
 
 /* the category chips scroll with the mouse wheel, without a visible scroll bar */
@@ -679,12 +890,42 @@ function crowdText(loc) {
   return c ? `<span class="tag ${c.level}">${c.level}</span> ${c.reports} report(s) in the last hour` : 'No reports in the last hour';
 }
 
+let activeFloor = '', activeRoomId = null;
+
+function roomDirectoryBlock(loc) {
+  const rooms = loc.rooms || [];
+  if (!rooms.length) return '';
+  const floors = [];
+  rooms.forEach(r => { if (r.floor_label && !floors.includes(r.floor_label)) floors.push(r.floor_label); });
+  if (activeFloor && !floors.includes(activeFloor)) activeFloor = '';
+  const shown = activeFloor ? rooms.filter(r => r.floor_label === activeFloor) : rooms;
+  return `<div class="dir">
+    <div class="dir-head"><b>Floors &amp; Rooms</b><small>${rooms.length} listed</small></div>
+    <div class="floortabs">
+      <button type="button" data-floor="" aria-pressed="${activeFloor === ''}">All (${rooms.length})</button>
+      ${floors.map(f => `<button type="button" data-floor="${esc(f)}" aria-pressed="${activeFloor === f}">${esc(f)}</button>`).join('')}
+    </div>
+    <ul class="roomlist">
+      ${shown.map(r => `<li class="room${activeRoomId === r.id ? ' hit' : ''}" data-room-item="${r.id}">
+        <span class="rnum">${esc(r.room_number || r.floor_label)}</span>
+        <span class="rinfo"><b>${esc(r.room_name)}</b><small>${esc(r.floor_label)}${r.room_type ? ' \u00b7 ' + esc(r.room_type) : ''}${r.notes ? ' \u00b7 ' + esc(r.notes) : ''}</small></span>
+      </li>`).join('')}
+    </ul>
+  </div>`;
+}
+
 function renderDetails(loc) {
   const rows = [
     ['Category', loc.category], ['Building', loc.department],
+    ['Floor', loc.floor_info], ['Room / Area', loc.room_info],
     ['Status', loc.status], ['Accessible', loc.is_accessible ? 'Yes' : 'Not confirmed'],
-    ['Floor', loc.floor_info], ['Hours', loc.opening_hours], ['Contact', loc.contact_info], ['Updated', loc.updated_at]
+    ['Hours', loc.opening_hours], ['Contact', loc.contact_info], ['Updated', loc.updated_at]
   ].filter(r => r[1]);
+  const animal = isAnimal(loc);
+  if (animal) rows.splice(0, rows.length, ...[
+    ['Animal', loc.category], ['Usually at', loc.department], ['Floor', loc.floor_info],
+    ['Spot / Room', loc.room_info], ['Usual time', loc.opening_hours], ['Updated', loc.updated_at]
+  ].filter(r => r[1]));
   const ll = `${loc.latitude},${loc.longitude}`, fav = favorites.includes(loc.id);
 
   $('details').className = '';
@@ -694,21 +935,30 @@ function renderDetails(loc) {
     `<div><b>${esc(loc.location_name)}</b><small>${esc(loc.department || loc.category || '')}</small></div></div>` +
     (loc.description ? `<p class="d-desc">${esc(loc.description)}</p>` : '') +
     '<dl class="rows">' + rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('') + '</dl>' +
-    `<div class="crowd"><b>How crowded is it?</b><p id="crowdNow">${crowdText(loc)}</p>` +
-    '<div class="three">' + ['quiet', 'moderate', 'crowded'].map(l => `<button type="button" data-crowd="${l}">${l}</button>`).join('') + '</div></div>' +
+    roomDirectoryBlock(loc) +
+    (animal ? '<p class="warn">Be gentle: please do not chase or feed without permission.</p>' :
+      `<div class="crowd"><b>How crowded is it?</b><p id="crowdNow">${crowdText(loc)}</p>` +
+      '<div class="three">' + ['quiet', 'moderate', 'crowded'].map(l => `<button type="button" data-crowd="${l}">${l}</button>`).join('') + '</div></div>') +
+    (loc.category === 'Evacuation' ? `<button type="button" class="btn alt" data-act="evac">${svg('i-evacuation')}${evacOn ? 'Hide exit lines' : 'Show evacuation area & exit lines'}</button>` : '') +
     `<button type="button" class="btn" data-act="go">${svg('i-route')}Directions to here</button>` +
     '<div class="two">' +
-    `<button type="button" class="btn ghost" data-act="fav" aria-pressed="${fav}">${svg('i-star')}${fav ? 'Saved' : 'Save'}</button>` +
+    `<button type="button" class="btn ghost favbtn" data-act="fav" aria-pressed="${fav}">${svg('i-heart')}${fav ? 'Saved' : 'Save'}</button>` +
     `<button type="button" class="btn ghost" data-act="share">${svg('i-share')}Share</button>` +
     `<button type="button" class="btn ghost" data-act="say">${svg('i-sound')}Listen</button>` +
     `<button type="button" class="btn ghost" data-act="report">${svg('i-flag')}Report</button>` +
     `<a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${ll}">${svg('i-eye')}Street view</a>` +
     `<a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ll}&travelmode=walking">${svg('i-ext')}Google Maps</a>` +
     '</div>';
+  if (activeRoomId) {
+    const hit = $('details').querySelector(`[data-room-item="${activeRoomId}"]`);
+    if (hit) hit.scrollIntoView({ block: 'nearest' });
+  }
 }
 
-function showDetails(loc, move = true) {
+function showDetails(loc, move = true, room = null) {
   selected = loc;
+  activeFloor = room ? room.floor_label : '';
+  activeRoomId = room ? room.id : null;
   recent = [loc.id, ...recent.filter(i => i !== loc.id)].slice(0, 5);
   store.set('recent', recent);
   addStamp(loc.id);
@@ -718,11 +968,16 @@ function showDetails(loc, move = true) {
   if (isMobile()) setSheet(true);
   if (move) map.setView(pos(loc), 19, { animate: false });
   else map.panTo(pos(loc));
-  $('details').closest('.panel').scrollIntoView({ block: 'start' });
-  speak(loc.location_name + (loc.floor_info ? `, ${loc.floor_info}` : ''));
+  if (loc.category === 'Evacuation') toggleEvacuation(true);
+  if (!room) $('details').closest('.panel').scrollIntoView({ block: 'start' });
+  speak(room
+    ? `${room.room_name}, ${room.floor_label}, ${loc.location_name}`
+    : loc.location_name + (loc.floor_info ? `, ${loc.floor_info}` : ''));
 }
 function clearSelection() {
   selected = null;
+  activeFloor = '';
+  activeRoomId = null;
   $('details').className = 'empty';
   $('details').textContent = 'Tap a marker, a list item or a search result to see its photo and details.';
 }
@@ -736,6 +991,11 @@ $('details').addEventListener('click', async e => {
   const b = e.target.closest('button');
   if (!b || !selected) return;
   const loc = selected;
+  if (b.dataset.floor !== undefined) {
+    activeFloor = b.dataset.floor;
+    activeRoomId = null;
+    return renderDetails(loc);
+  }
   if (b.dataset.thumb) return setPhoto(Number(b.dataset.thumb));
   if (b.dataset.crowd) {
     try {
@@ -746,11 +1006,13 @@ $('details').addEventListener('click', async e => {
     return;
   }
   const act = b.dataset.act;
+  if (act === 'evac') { toggleEvacuation(); renderDetails(loc); }
   if (act === 'go') startRouteTo(loc);
-  if (act === 'say') speak([loc.location_name, loc.description, loc.floor_info, loc.opening_hours].filter(Boolean).join('. '), true);
+  if (act === 'say') utterance && !$('stopTalk').hidden ? stopSpeaking() : speak([loc.location_name, loc.description, loc.floor_info, loc.opening_hours].filter(Boolean).join('. '), true);
   if (act === 'fav') {
     favorites = favorites.includes(loc.id) ? favorites.filter(i => i !== loc.id) : [loc.id, ...favorites];
     store.set('favorites', favorites); renderDetails(loc); renderList();
+    setMsg(favorites.includes(loc.id) ? `${loc.location_name} saved to My Places.` : `${loc.location_name} removed from saved.`);
   }
   if (act === 'share') {
     const link = `${location.origin}${location.pathname}?to=${loc.id}`;
@@ -800,10 +1062,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbo
 function locatorIcon(walking) {
   return L.divIcon({
     className: '',
-    html: `<span class="you ${locator}${walking ? ' walking' : ''}">${svg('l-' + locator)}</span>`,
-    iconSize: [44, 44], iconAnchor: [22, 22]
+    html: `<span class="loc${walking ? ' walking' : ''}"><i class="ground"></i><span class="you ${locator}">${svg('l-' + locator)}</span></span>`,
+    iconSize: [50, 60], iconAnchor: [25, 58]            // the tip of the pin marks the position
   });
 }
+let startMarker = null;
 function renderLocatorChoices() {
   $('locatorIcon').setAttribute('href', '#l-' + locator);
   $('locatorChoices').innerHTML = Object.entries(LOCATORS).map(([k, name]) =>
@@ -817,6 +1080,7 @@ $('locatorChoices').addEventListener('click', e => {
   renderLocatorChoices();
   if (userMarker) userMarker.setIcon(locatorIcon(watchId !== null));
   if (previewMarker) previewMarker.setIcon(locatorIcon(true));
+  if (startMarker) startMarker.setIcon(locatorIcon(false));
 });
 
 function setUser(p) {
@@ -981,6 +1245,11 @@ function drawRoutes() {
     `<small>${r.dist === shortest ? 'Fastest' : 'Alternative'} &middot; ${r.busy.length ? 'passes ' + r.busy.length + ' busy place(s)' : 'no crowd reports on the way'}</small></button>`).join('');
   $('steps').innerHTML = best.steps.map(s => `<li>${esc(s.text)}${s.dist > 1 ? ` <small>${fmtDist(s.dist)}</small>` : ''}</li>`).join('');
 
+  // your chosen locator marks where you are starting from (GPS uses the live marker)
+  if (startMarker) { map.removeLayer(startMarker); startMarker = null; }
+  if ($('fromSel').value !== 'gps') {
+    startMarker = L.marker(best.points[0], { icon: locatorIcon(false), zIndexOffset: 1300, interactive: false }).addTo(map);
+  }
   showCard('Destination', routeDest.location_name, best.dist);
   map.fitBounds(L.latLngBounds(best.points).pad(0.3), { maxZoom: 19 });
 }
@@ -1002,18 +1271,20 @@ function stopMoving() {
   cancelAnimationFrame(previewTimer);
   if (previewMarker) { map.removeLayer(previewMarker); previewMarker = null; }
   if (userMarker) userMarker.setIcon(locatorIcon(false));
+  if (startMarker) startMarker.setOpacity(1);
   $('walkBtn').textContent = 'Start walking (live GPS)';
 }
 function clearRoute() {
   stopMoving();
   routeToken++;
   routeLayer.clearLayers();
+  if (startMarker) { map.removeLayer(startMarker); startMarker = null; }
   routes = []; routeDest = null;
   $('routeResult').hidden = true;
   $('routecard').hidden = true;
 }
-$('clearBtn').addEventListener('click', clearRoute);
-$('rcStop').addEventListener('click', clearRoute);
+$('clearBtn').addEventListener('click', () => { stopSpeaking(); clearRoute(); });
+$('rcStop').addEventListener('click', () => { stopSpeaking(); clearRoute(); });
 $('swapBtn').addEventListener('click', () => {
   const a = $('fromSel').value, b = $('toSel').value;
   if (a === 'gps' || !a || !b) return setMsg('Choose two places from the list to swap them.');
@@ -1030,6 +1301,7 @@ $('walkBtn').addEventListener('click', () => {
   if (isMobile()) setSheet(false);
   $('walkBtn').textContent = 'Stop walking';
   speak(routes[routeIdx].steps[0].text);
+  if (startMarker) startMarker.setOpacity(0);
   watchId = navigator.geolocation.watchPosition(p => {
     setUser(p);
     userMarker.setIcon(locatorIcon(true));
@@ -1055,6 +1327,7 @@ $('previewBtn').addEventListener('click', () => {
   stopMoving();
   const pts = routes[routeIdx].points, total = pathLength(pts);
   const duration = Math.min(15000, Math.max(5000, total * 25));
+  if (startMarker) startMarker.setOpacity(0);
   previewMarker = L.marker(pts[0], { icon: locatorIcon(true), zIndexOffset: 1500, interactive: false }).addTo(map);
   if (isMobile()) setSheet(false);
   let start = null;
@@ -1070,13 +1343,14 @@ $('previewBtn').addEventListener('click', () => {
   previewTimer = requestAnimationFrame(frame);
 });
 $('speakBtn').addEventListener('click', () => {
+  if (!$('stopTalk').hidden) return stopSpeaking();
   if (routes.length) speak(routes[routeIdx].steps.map(s => s.text + (s.dist > 1 ? `, ${Math.round(s.dist)} metres` : '')).join('. '), true);
 });
 
 /* ---------- map tools ---------- */
 function togglePop(boxId, btnId) {
   const open = $(boxId).hidden;
-  [['legend', 'legendBtn'], ['locatorBox', 'locatorBtn'], ['voiceBox', 'voiceBtn']].forEach(([box, btn]) => {
+  [['legend', 'legendBtn'], ['layerBox', 'layersBtn'], ['locatorBox', 'locatorBtn'], ['voiceBox', 'voiceBtn']].forEach(([box, btn]) => {
     const on = box === boxId && open;
     $(box).hidden = !on;
     $(btn).classList.toggle('on', on);
@@ -1084,9 +1358,97 @@ function togglePop(boxId, btnId) {
   });
 }
 $('legendBtn').addEventListener('click', () => togglePop('legend', 'legendBtn'));
+$('layersBtn').addEventListener('click', () => togglePop('layerBox', 'layersBtn'));
 $('locatorBtn').addEventListener('click', () => togglePop('locatorBox', 'locatorBtn'));
 $('voiceBtn').addEventListener('click', () => { togglePop('voiceBox', 'voiceBtn'); loadVoices(); });
 $('recenterBtn').addEventListener('click', () => map.setView(VIEW, 17));
+
+/* ---------- evacuation area & exit lines ---------- */
+const EVAC_AREA = CIRCLE;
+const EVAC_LINES = [
+  // Upper campus walkway (between Third Building & Gymnasium out to G.R. Poblete Ave)
+  [[14.24222, 120.97924], [14.24227, 120.97876]],
+  // Lower campus walkway (between First Building & Second Building out to G.R. Poblete Ave)
+  [[14.24118, 120.97914], [14.24124, 120.97865]],
+  // Main exit line heading south along G.R. Poblete Ave to CvSU Silang Circle
+  [[14.24227, 120.97876], [14.24181, 120.97869], [14.24124, 120.97865], [14.24078, 120.97861], [14.24056, 120.97856]]
+];
+const evacLayer = L.layerGroup();
+let evacOn = false;
+
+function arrowMarker(a, b) {
+  const dx = (b[1] - a[1]) * Math.cos(a[0] * Math.PI / 180);
+  const dy = b[0] - a[0];
+  const deg = Math.atan2(dx, dy) * 180 / Math.PI;
+  const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  return L.marker(mid, {
+    interactive: false,
+    zIndexOffset: 600,
+    icon: L.divIcon({
+      className: '',
+      html: `<span class="evac-arrow" style="transform:rotate(${deg.toFixed(1)}deg)"><svg viewBox="0 0 24 24"><path d="M12 2l8 16-8-4-8 4z"/></svg></span>`,
+      iconSize: [20, 20],
+      iconAnchor: [10, 10]
+    })
+  });
+}
+
+function drawEvacuation() {
+  evacLayer.clearLayers();
+  L.circle(EVAC_AREA, {
+    radius: 24,
+    color: '#f59e0b',
+    weight: 5,
+    fillColor: '#fbbf24',
+    fillOpacity: 0.25
+  }).bindTooltip('Evacuation Area (CvSU Silang Circle)').addTo(evacLayer);
+
+  EVAC_LINES.forEach(pts => {
+    L.polyline(pts, { color: '#ffffff', weight: 8, opacity: 0.9, interactive: false }).addTo(evacLayer);
+    L.polyline(pts, { color: '#dc2626', weight: 4.5, opacity: 0.95, lineCap: 'round', lineJoin: 'round' })
+      .bindTooltip('Exit line to Evacuation Area').addTo(evacLayer);
+    for (let i = 1; i < pts.length; i++) {
+      arrowMarker(pts[i - 1], pts[i]).addTo(evacLayer);
+    }
+  });
+}
+
+function toggleEvacuation(force) {
+  evacOn = typeof force === 'boolean' ? force : !evacOn;
+  $('evacBtn').classList.toggle('on', evacOn);
+  $('evacBtn').setAttribute('aria-pressed', String(evacOn));
+  $('evacKey').hidden = !evacOn;
+  if (evacOn) {
+    drawEvacuation();
+    evacLayer.addTo(map);
+    const pts = [EVAC_AREA, ...EVAC_LINES.flat()];
+    map.fitBounds(L.latLngBounds(pts).pad(0.22), { maxZoom: 18 });
+    setMsg('Showing Evacuation Area (CvSU Silang Circle) and campus exit lines.');
+  } else {
+    map.removeLayer(evacLayer);
+  }
+}
+$('evacBtn').addEventListener('click', () => toggleEvacuation());
+$('evacClose').addEventListener('click', () => { toggleEvacuation(false); if (selected?.category === 'Evacuation') renderDetails(selected); });
+
+/* ---------- map style switcher ---------- */
+function renderBasemapChoices() {
+  $('baseChoices').innerHTML = [['street', 'Map'], ['satellite', 'Satellite']].map(([k, name]) =>
+    `<button type="button" data-base="${k}" aria-pressed="${k === baseName}"><span class="bm-thumb ${k}"></span>${name}</button>`).join('');
+}
+function setBasemap(name) {
+  if (!TILES[name] || name === baseName) return;
+  map.removeLayer(TILES[baseName]);
+  baseName = name;
+  TILES[baseName].addTo(map).bringToBack();
+  map.getContainer().classList.toggle('sat', name === 'satellite');
+  store.set('basemap', name);
+  renderBasemapChoices();
+}
+$('baseChoices').addEventListener('click', e => {
+  const b = e.target.closest('[data-base]');
+  if (b) setBasemap(b.dataset.base);
+});
 
 /* ---------- data ---------- */
 async function loadPhotos() {
@@ -1140,6 +1502,7 @@ if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged
 renderVoice();
 renderStamps();
 renderLocatorChoices();
+renderBasemapChoices();
 renderChips();
 loadAll();
 loadNotices();
