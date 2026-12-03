@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require __DIR__ . '/db.php';   // provides $pdo
+require __DIR__ . '/db.php';   
 
 $remote = $_SERVER['REMOTE_ADDR'] ?? '';
 if (!in_array($remote, ['127.0.0.1', '::1'], true)) {

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require __DIR__ . '/db.php';   // provides $pdo and json_out()
+require __DIR__ . '/db.php';   
 
 header('Cache-Control: no-store');
 
@@ -14,7 +14,7 @@ session_set_cookie_params([
 ]);
 session_start();
 
-const MAX_BYTES        = 4 * 1024 * 1024;   // 4 MB per photo
+const MAX_BYTES        = 4 * 1024 * 1024;   
 const MAX_PER_LOCATION = 6;
 const IDLE_SECONDS     = 1800;
 const UPLOAD_DIR       = __DIR__ . '/uploads';
@@ -39,7 +39,6 @@ function staff(): array
     return $u;
 }
 
-/** A custom header cannot be sent by a cross-site form, so this blocks simple cross-site posts. */
 function require_ajax(): void
 {
     if (($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') !== 'fetch') {
@@ -68,7 +67,7 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $action = (string)($_GET['action'] ?? '');
 
 try {
-    /* Public: list photos (the map shows them in the details panel). */
+    
     if ($method === 'GET') {
         $rows = $pdo->query('SELECT id, location_id, image_path, caption FROM building_images ORDER BY id')->fetchAll();
         $photos = array_map(static fn(array $r): array => [
@@ -80,7 +79,6 @@ try {
         json_out(['photos' => $photos]);
     }
 
-    /* Staff: upload a photo. */
     if ($method === 'POST' && $action === 'upload') {
         require_ajax();
         $user = staff();
@@ -135,7 +133,6 @@ try {
         json_out(['message' => 'Photo uploaded.', 'id' => $id], 201);
     }
 
-    /* Staff: remove a photo. */
     if ($method === 'POST' && $action === 'delete') {
         require_ajax();
         $user = staff();

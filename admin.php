@@ -102,7 +102,6 @@ header('X-Frame-Options: DENY');
 
 <p id="msg" role="status" aria-live="polite"></p>
 
-<!-- SIGN IN -->
 <section id="loginView" class="card" hidden>
   <div class="loginart">
     <p class="bubble" id="bubble">Meow! Who goes there?</p>
@@ -127,7 +126,6 @@ header('X-Frame-Options: DENY');
   </div>
 </section>
 
-<!-- DASHBOARD -->
 <div id="dash" class="layout" hidden>
   <nav class="sidenav" aria-label="Admin sections">
     <svg class="peek" aria-hidden="true"><use href="#cathead"/></svg>
@@ -138,7 +136,6 @@ header('X-Frame-Options: DENY');
   </nav>
 
   <main>
-    <!-- PLACES -->
     <div data-view="places">
       <section class="welcome">
         <div>
@@ -182,7 +179,6 @@ header('X-Frame-Options: DENY');
       </section>
     </div>
 
-    <!-- ADD / EDIT -->
     <div data-view="form" class="formgrid" hidden>
       <section class="card">
         <h2><svg class="ico"><use href="#i-edit"/></svg><span id="formTitle">Add Campus Location</span></h2>
@@ -261,11 +257,11 @@ header('X-Frame-Options: DENY');
           <h2><svg class="ico"><use href="#i-photo"/></svg>Photos of this Place</h2>
           <p class="hint" id="photoNote">Save the location first, then the photo upload opens here.</p>
           <div id="photoTools" hidden>
-            <p class="hint">JPG, PNG or WebP, up to 4 MB, up to 6 photos. Hover to preview, click to enlarge.</p>
+            <p class="hint">JPG, PNG, WebP or HEIC (iPhone), up to 4 MB, up to 6 photos. Hover to preview, click to enlarge.</p>
             <div id="photoGrid" class="photogrid"></div>
             <form id="photoForm" novalidate>
               <label for="photoFile">Choose photo <em>*</em></label>
-              <input id="photoFile" class="field" type="file" accept="image/jpeg,image/png,image/webp" required data-msg="Please choose a photo.">
+              <input id="photoFile" class="field" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" required data-msg="Please choose a photo.">
               <img id="photoPreview" class="preview" alt="Preview of the chosen photo" hidden>
               <label for="photoCap">Caption / landmark hint</label>
               <input id="photoCap" class="field" maxlength="200" placeholder="Please input a hint, e.g. Main entrance beside the flagpole">
@@ -302,7 +298,6 @@ header('X-Frame-Options: DENY');
       </div>
     </div>
 
-    <!-- REPORTS -->
     <div data-view="reports" hidden>
       <section class="card">
         <h2><svg class="ico"><use href="#i-flag"/></svg>Visitor Reports</h2>
@@ -310,7 +305,6 @@ header('X-Frame-Options: DENY');
       </section>
     </div>
 
-    <!-- NOTICES -->
     <div data-view="notices" class="formgrid" hidden>
       <section class="card">
         <h2><svg class="ico"><use href="#i-bell"/></svg>Post a Notice</h2>
@@ -338,6 +332,7 @@ header('X-Frame-Options: DENY');
 <div class="lightbox" id="lightbox" hidden><img id="lbImg" alt="Full size photo"><button type="button" aria-label="Close photo"><svg class="ico"><use href="#i-x"/></svg></button></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/heic2any@0.0.4/dist/heic2any.min.js"></script>
 <script>
 'use strict';
 
@@ -401,7 +396,6 @@ function fail(e) {
 let categories = [], locations = [], photos = [], notices = [], reports = [];
 let editingId = null, editingRoomId = null, pickMarker = null, pickMap = null, allLayer = null, signedIn = false;
 
-/* ---------- required fields: "Please input ..." ---------- */
 function setError(input, text) {
   const box = input.closest('.withbtn') || input;
   let note = box.nextElementSibling;
@@ -427,7 +421,6 @@ function validate(form) {
 }
 document.addEventListener('input', e => { if (e.target.matches('[aria-invalid="true"]')) setError(e.target, ''); });
 
-/* ---------- voice typing ---------- */
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let activeRec = null;
 document.addEventListener('click', e => {
@@ -456,7 +449,6 @@ document.addEventListener('click', e => {
   try { rec.start(); } catch { activeRec = null; say('Voice input could not start.', true); }
 });
 
-/* ---------- sign in ---------- */
 function showAuth(user) {
   signedIn = !!user;
   $('loginView').hidden = signedIn;
@@ -490,7 +482,7 @@ function showPassword(show) {
   $('seeIcon').setAttribute('href', show ? '#i-eyeoff' : '#i-eye');
   moveGuard();
 }
-/* paws over the eyes while a hidden password is being typed; peeking when it is shown */
+
 function moveGuard() {
   const typing = document.activeElement === $('p') || $('p').value !== '';
   const show = $('p').type === 'text';
@@ -505,7 +497,6 @@ $('logoutBtn').addEventListener('click', async () => {
   say('Signed out.'); showAuth(null);
 });
 
-/* ---------- sections ---------- */
 function setTab(name) {
   document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
   document.querySelectorAll('[data-view]').forEach(v => { v.hidden = v.dataset.view !== name; });
@@ -517,7 +508,6 @@ document.querySelector('.sidenav').addEventListener('click', e => {
   if (b) setTab(b.dataset.tab);
 });
 
-/* ---------- data ---------- */
 async function loadPhotos() {
   try { photos = (await request('photos.php')).photos || []; } catch { photos = []; }
 }
@@ -544,7 +534,6 @@ async function loadData() {
   } catch (e) { fail(e); }
 }
 
-/* ---------- places table ---------- */
 const photosOf = id => photos.filter(p => p.location_id === id && safeUrl(p.url));
 function filtered() {
   const t = $('filterText').value.trim().toLowerCase(), st = $('filterStatus').value;
@@ -617,7 +606,6 @@ $('quickAnimal').addEventListener('click', () => {
   adaptForm();
 });
 
-/* the form changes its wording for animal pins */
 function adaptForm() {
   const animal = ANIMALS.includes($('category').value), editing = editingId !== null;
   $('formTitle').textContent = animal ? (editing ? 'Edit Animal Pin' : 'Pin an Animal') : (editing ? 'Edit Location' : 'Add Campus Location');
@@ -653,7 +641,6 @@ $('exportBtn').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 
-/* ---------- hover preview and lightbox ---------- */
 function showHover(rect, url, title) {
   const card = $('hovercard');
   card.innerHTML = (url ? `<img src="${esc(url)}" alt="">` : '<div class="nophoto">No photo yet</div>') + `<b>${esc(title)}</b>`;
@@ -686,7 +673,6 @@ $('photoGrid').addEventListener('mouseout', hideHover);
 $('lightbox').addEventListener('click', () => { $('lightbox').hidden = true; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('lightbox').hidden = true; });
 
-/* ---------- pick map ---------- */
 function initPickMap() {
   if (pickMap) return;
   pickMap = L.map('pickMap', { center: VIEW, zoom: 17, minZoom: 15, maxZoom: 20, maxBounds: BOUNDS, maxBoundsViscosity: .85 });
@@ -721,7 +707,6 @@ function setCoords(lat, lng, move = true) {
   if ($('latitude').value && $('longitude').value && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) setCoords(lat, lng);
 }));
 
-/* ---------- map search: coordinates, saved places, then OpenStreetMap ---------- */
 let found = [], lastLookup = 0;
 const lookupCache = new Map();
 
@@ -801,15 +786,40 @@ function renderPhotos() {
       <button type="button" class="btn line sm" data-photo-del="${p.id}">${ico('i-trash')}Remove</button>
     </figure>`).join('') : '<span class="hint">No photos yet.</span>';
 }
+
+let chosenPhoto = null, convertToken = 0;
+const isHeic = f => /^image\/hei[cf]$/i.test(f.type) || /\.hei[cf]$/i.test(f.name);
+
+async function toUploadable(f) {
+  if (!isHeic(f)) return f;
+  if (!window.heic2any) throw new Error('HEIC converter did not load. Check your internet connection.');
+  const out = await heic2any({ blob: f, toType: 'image/jpeg', quality: 0.85 });
+  const blob = Array.isArray(out) ? out[0] : out;
+  return new File([blob], f.name.replace(/\.hei[cf]$/i, '') + '.jpg', { type: 'image/jpeg' });
+}
 function clearPreview() {
+  chosenPhoto = null;
   if ($('photoPreview').src) URL.revokeObjectURL($('photoPreview').src);
   $('photoPreview').removeAttribute('src');
   $('photoPreview').hidden = true;
 }
-$('photoFile').addEventListener('change', () => {
+$('photoFile').addEventListener('change', async () => {
+  const token = ++convertToken;
   clearPreview();
-  const f = $('photoFile').files[0];
+  setError($('photoFile'), '');
+  let f = $('photoFile').files[0];
   if (!f) return;
+  if (isHeic(f)) { say('Converting HEIC photo to JPG...'); $('photoBtn').disabled = true; }
+  try {
+    f = await toUploadable(f);
+  } catch (err) {
+    if (token !== convertToken) return;
+    $('photoBtn').disabled = false; say('');
+    return setError($('photoFile'), err.message || 'This HEIC photo could not be converted.');
+  }
+  if (token !== convertToken) return;       // a newer file was chosen meanwhile
+  $('photoBtn').disabled = false; say('');
+  chosenPhoto = f;
   setError($('photoFile'), f.size > MAX_BYTES ? 'That photo is larger than 4 MB.' : '');
   $('photoPreview').src = URL.createObjectURL(f);
   $('photoPreview').hidden = false;
@@ -817,7 +827,8 @@ $('photoFile').addEventListener('change', () => {
 $('photoForm').addEventListener('submit', async e => {
   e.preventDefault();
   if (editingId === null || !validate($('photoForm'))) return;
-  const f = $('photoFile').files[0];
+  const f = chosenPhoto;
+  if (!f) return setError($('photoFile'), 'Please wait for the photo to finish converting, or choose another.');
   if (f.size > MAX_BYTES) return setError($('photoFile'), 'That photo is larger than 4 MB.');
   const fd = new FormData();
   fd.append('photo', f);
@@ -848,7 +859,6 @@ $('photoGrid').addEventListener('click', async e => {
   } catch (err) { fail(err); }
 });
 
-/* ---------- location form ---------- */
 const FIELDS = ['name', 'category', 'description', 'department', 'floor_info', 'room_info', 'opening_hours', 'contact_info', 'latitude', 'longitude'];
 
 function resetRoomForm(keepParent = false) {
@@ -1008,7 +1018,6 @@ $('locForm').addEventListener('submit', async e => {
   $('saveBtn').disabled = false;
 });
 
-/* ---------- table actions ---------- */
 function toPayload(l, status) {
   return {
     id: l.id, location_name: l.location_name, category: l.category, status,
@@ -1034,7 +1043,6 @@ $('rows').addEventListener('click', async e => {
   } catch (err) { fail(err); }
 });
 
-/* ---------- reports ---------- */
 function renderReports() {
   $('reportBadge').textContent = reports.length;
   $('reportBadge').hidden = !reports.length;
@@ -1057,7 +1065,6 @@ $('reports').addEventListener('click', async e => {
   } catch (err) { fail(err); }
 });
 
-/* ---------- notices ---------- */
 function renderNotices() {
   $('noticeList').innerHTML = notices.length ? notices.map(n => `
     <article>

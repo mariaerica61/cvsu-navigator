@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require __DIR__ . '/db.php';   // provides $pdo and json_out()
+require __DIR__ . '/db.php';   
 
 header('Cache-Control: no-store');
 
@@ -14,13 +14,12 @@ session_set_cookie_params([
 ]);
 session_start();
 
-const SESSION_IDLE_SECONDS = 1800;   // sign admins out after 30 minutes of inactivity
+const SESSION_IDLE_SECONDS = 1800;   
 const LOCATION_STATUSES    = ['open', 'closed', 'maintenance', 'inactive', 'unknown'];
 const CROWD_LEVELS         = ['quiet', 'moderate', 'crowded'];
 const REPORT_TYPES         = ['wrong_coordinates', 'outdated_hours', 'missing_facility', 'blocked_path', 'other'];
 const NOTICE_TYPES         = ['info', 'closure', 'warning'];
 
-/* ------------------------------------------------------------------ helpers */
 
 function input(): array
 {
@@ -32,7 +31,6 @@ function input(): array
     return is_array($data) ? $data : [];
 }
 
-/** Writes must be JSON. A plain HTML form cannot send this, which blocks simple cross-site posts. */
 function require_json(): void
 {
     if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') === false) {
@@ -72,7 +70,6 @@ function audit(PDO $pdo, int $userId, string $action, string $table, ?int $recor
     $q->execute([$userId, $action, $table, $recordId, mb_substr($details, 0, 255)]);
 }
 
-/** Optional text field: trimmed, NULL when empty, rejected when too long. */
 function opt(array $d, string $key, int $max): ?string
 {
     $v = trim((string)($d[$key] ?? ''));
@@ -85,7 +82,6 @@ function opt(array $d, string $key, int $max): ?string
     return $v;
 }
 
-/** True when the id belongs to a location that is visible on the public map. */
 function public_location(PDO $pdo, int $id): bool
 {
     $q = $pdo->prepare("SELECT 1 FROM campus_locations WHERE id = ? AND status <> 'inactive'");
@@ -93,7 +89,6 @@ function public_location(PDO $pdo, int $id): bool
     return (bool)$q->fetchColumn();
 }
 
-/** Validate and normalise a location payload. Sends a 422/409 response and stops on bad input. */
 function clean_location(PDO $pdo, array $d, int $ignoreId = 0): array
 {
     $name = trim((string)($d['location_name'] ?? ''));
@@ -147,7 +142,6 @@ function clean_location(PDO $pdo, array $d, int $ignoreId = 0): array
     ];
 }
 
-/** Validate and normalise a room payload inside a building or facility. */
 function clean_room(PDO $pdo, array $d): array
 {
     $locationId = filter_var($d['location_id'] ?? null, FILTER_VALIDATE_INT);
@@ -192,14 +186,12 @@ function clean_room(PDO $pdo, array $d): array
     ];
 }
 
-/* ------------------------------------------------------------------ routing */
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $defaults = ['GET' => 'locations', 'POST' => 'location', 'PUT' => 'location', 'DELETE' => 'location'];
 $action = (string)($_GET['action'] ?? ($defaults[$method] ?? ''));
 
 try {
-    /* ---- sign in / out ---- */
     if ($method === 'POST' && $action === 'login') {
         require_json();
         $d = input();
@@ -210,7 +202,6 @@ try {
         $q->execute([$username]);
         $user = $q->fetch();
 
-        // Always run password_verify so a wrong username and a wrong password take the same time.
         $hash = $user['password_hash'] ?? '$2y$10$usesomesillystringforsalt$' . str_repeat('0', 31);
         if (!password_verify($password, $hash) || !$user) {
             usleep(500000);
@@ -237,7 +228,6 @@ try {
         json_out(['user' => $user]);
     }
 
-    /* ---- public reads ---- */
     if ($method === 'GET' && $action === 'locations') {
         $showAll = isset($_GET['all']) && current_user() !== null;
         $sql = 'SELECT l.id, l.location_name, c.category_name AS category, c.marker_color,
@@ -292,7 +282,6 @@ try {
         json_out($pdo->query($sql)->fetchAll());
     }
 
-    /* ---- crowd level: average of the reports from the last 60 minutes ---- */
     if ($method === 'GET' && $action === 'crowd') {
         $rows = $pdo->query(
             "SELECT location_id,
@@ -321,7 +310,7 @@ try {
         if (!$id || !in_array($level, CROWD_LEVELS, true) || !public_location($pdo, $id)) {
             json_out(['message' => 'Please choose a place and a crowd level.'], 422);
         }
-        // Only a one-way hash of the visitor is stored, to stop repeated reports.
+
         $hash = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . '|' . ($_SERVER['HTTP_USER_AGENT'] ?? ''));
         $q = $pdo->prepare(
             'SELECT 1 FROM crowd_reports
@@ -336,7 +325,6 @@ try {
         json_out(['message' => 'Thank you. Crowd level recorded.'], 201);
     }
 
-    /* ---- visitor problem reports ---- */
     if ($method === 'POST' && $action === 'feedback') {
         require_json();
         $d    = input();
@@ -389,7 +377,6 @@ try {
         json_out(['message' => "Report {$status}."]);
     }
 
-    /* ---- campus notices (staff) ---- */
     if ($method === 'POST' && $action === 'notice') {
         $user = require_login();
         require_json();
@@ -440,7 +427,6 @@ try {
         json_out(['message' => 'Notice removed.']);
     }
 
-    /* ---- administrator writes ---- */
     if ($method === 'POST' && $action === 'location') {
         $user = require_login();
         require_json();
@@ -495,8 +481,6 @@ try {
         json_out(['message' => 'Location updated.']);
     }
 
-    // DELETE deactivates the location (status = inactive) instead of erasing it.
-    // Inactive places disappear from the public map but keep their history and can be restored with PUT.
     if ($method === 'DELETE' && $action === 'location') {
         $user = require_login();
         $d  = input();
@@ -516,7 +500,6 @@ try {
         json_out(['message' => 'Location deactivated.']);
     }
 
-    /* ---- building rooms / floors (staff) ---- */
     if ($method === 'POST' && $action === 'room') {
         $user = require_login();
         require_json();

@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-/* Scope: CvSU Silang Campus, starting from CvSU Silang Circle (verified from Google Maps). */
+
 const CIRCLE_LAT = 14.2403753;
 const CIRCLE_LNG = 120.9785324;
-const VIEW_LAT   = 14.2412;     // middle of the campus
+const VIEW_LAT   = 14.2412;     
 const VIEW_LNG   = 120.9789;
-const BOUNDS_PAD = 0.0055;      // about 600 m around the middle of the campus
+const BOUNDS_PAD = 0.0055;     
 
 header('X-Content-Type-Options: nosniff');
 ?>
@@ -59,7 +59,7 @@ header('X-Content-Type-Options: nosniff');
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></symbol>
     <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V4M5 4h12l-2 4 2 4H5"/></symbol>
-    <!-- locator designs -->
+    
     <symbol id="l-cat" viewBox="0 0 24 24"><path d="M4 10V3l5 3.5a10 10 0 0 1 6 0L20 3v7c.7 1.1 1 2.3 1 3.5 0 4.1-4 7-9 7s-9-2.9-9-7c0-1.2.3-2.4 1-3.5z"/><path d="M8.5 12.5v.5M15.5 12.5v.5M11 15.5l1 1 1-1M2 15l4 .5M22 15l-4 .5"/></symbol>
     <symbol id="l-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M10 22l2-7-2-3 1-5 4 3 3 1M11 7l-4 3v3M13 15l3 3v4"/></symbol>
     <symbol id="l-paw" viewBox="0 0 24 24"><circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 11c-3 0-6 4-6 6.5 0 3 3.5 2.5 6 1.5 2.5 1 6 1.5 6-1.5 0-2.5-3-6.5-6-6.5z"/></symbol>
@@ -71,7 +71,7 @@ header('X-Content-Type-Options: nosniff');
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></symbol>
     <symbol id="i-dog" viewBox="0 0 24 24"><path d="M7 6C4 5 2 8 3 13l3 1M17 6c3-1 5 2 4 7l-3 1M7 6q5-3 10 0l1 8c0 4-3 7-6 7s-6-3-6-7zM9.5 11v.5M14.5 11v.5M10.5 15h3L12 17z"/></symbol>
-    <!-- original mascot: campus cat holding a map -->
+    
     <symbol id="mascot" viewBox="0 0 200 190">
       <g stroke="#3f1d2b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
         <path fill="none" d="M146 150c30 6 44-18 33-38-6-10 3-20 11-14"/>
@@ -106,7 +106,7 @@ header('X-Content-Type-Options: nosniff');
 
     <p id="message" role="status" aria-live="polite"></p>
 
-    <!-- EXPLORE -->
+    
     <div class="view" data-view="explore">
       <section class="hero">
         <h2 class="bouncy" aria-label="Where to?"><b><span>W</span><span>h</span><span>e</span><span>r</span><span>e</span></b><b><span>t</span><span>o</span><span>?</span></b></h2>
@@ -157,7 +157,7 @@ header('X-Content-Type-Options: nosniff');
       </section>
     </div>
 
-    <!-- DIRECTIONS -->
+  
     <div class="view" data-view="route" hidden>
       <section class="panel">
         <h3><svg class="ico"><use href="#i-route"/></svg>Where to?</h3>
@@ -189,7 +189,7 @@ header('X-Content-Type-Options: nosniff');
       </section>
     </div>
 
-    <!-- NOTICES -->
+   
     <div class="view" data-view="alerts" hidden>
       <section class="panel">
         <h3>Campus Notices</h3>
@@ -317,11 +317,11 @@ const VIEW = [<?= VIEW_LAT ?>, <?= VIEW_LNG ?>];
 const PAD = <?= BOUNDS_PAD ?>;
 const BOUNDS = L.latLngBounds([VIEW[0] - PAD, VIEW[1] - PAD], [VIEW[0] + PAD, VIEW[1] + PAD]);
 const WALK_MPS = 1.25;
-const MAROON = '#9c3d60';   // main route and outline colour
+const MAROON = '#9c3d60';   
 const isMobile = () => window.matchMedia('(max-width:860px)').matches;
 const canHover = window.matchMedia('(hover:hover)').matches;
 
-/* ---------- icons ---------- */
+
 const ICON_BY_CAT = {
   'Office':'i-office', 'Classroom':'i-classroom', 'Laboratory':'i-laboratory',
   'Computer Laboratory':'i-computer', 'Library':'i-library', 'Gymnasium':'i-gym',
@@ -335,7 +335,7 @@ const LOCATORS = { cat:'Cat', walk:'Walker', paw:'Paw', arrow:'Arrow', pin:'Pin'
 const iconId = cat => ICON_BY_CAT[cat] || 'i-other';
 const svg = id => `<svg class="ico"><use href="#${id}"/></svg>`;
 
-/* ---------- helpers ---------- */
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
   ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -354,7 +354,7 @@ function setMsg(t) {
   m.classList.remove('fade');
   m.textContent = t || '';
   if (!t) return;
-  msgTimer = setTimeout(() => {              // fade out after 5 seconds
+  msgTimer = setTimeout(() => {              
     m.classList.add('fade');
     msgFade = setTimeout(() => { m.textContent = ''; m.classList.remove('fade'); }, 600);
   }, 5000);
@@ -378,7 +378,7 @@ const post = (action, body) => request(`${API}?action=${action}`, {
   method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
 });
 
-/* ---------- map ---------- */
+
 const map = L.map('map', {
   center: VIEW, zoom: 17, minZoom: 15, maxZoom: 20,
   maxBounds: BOUNDS.pad(0.6), maxBoundsViscosity: 0.85, zoomControl: false
@@ -389,8 +389,7 @@ const TILES = {
     maxNativeZoom: 19, maxZoom: 20,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &middot; <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>'
   }),
-  // Esri World Imagery: real roofs and pathways. If tiles show "data not yet available" when
-  // zoomed in, lower maxNativeZoom to 18 (the map then enlarges the 18 tiles instead).
+
   satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
     maxNativeZoom: 19, maxZoom: 20,
     attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community'
@@ -401,7 +400,7 @@ if (!TILES[baseName]) baseName = 'street';
 TILES[baseName].addTo(map);
 map.getContainer().classList.toggle('sat', baseName === 'satellite');
 
-/* ---------- state ---------- */
+
 let categories = [], locations = [], filter = '', selected = null;
 let userPos = null, userMarker = null, accCircle = null;
 let routes = [], routeIdx = 0, routeDest = null, routeLayer = L.layerGroup().addTo(map);
@@ -423,7 +422,7 @@ const inFilter = l => !filter || (filter === '__animals'
 const visible = () => locations.filter(l =>
   inFilter(l) && (!$('accessibleOnly').checked || l.is_accessible));
 
-/* ---------- voice ---------- */
+
 const talks = 'speechSynthesis' in window;
 let utterance = null, speakTimer = null, lastSaid = '', lastSaidAt = 0, activeRec = null;
 
@@ -434,8 +433,8 @@ function stopSpeaking() {
   $('stopTalk').hidden = true;
 }
 function speak(text, force = false) {
-  if ((!voiceOn && !force) || !talks || activeRec) return;                     // never talk while listening
-  if (!force && text === lastSaid && Date.now() - lastSaidAt < 8000) return;   // no repeating
+  if ((!voiceOn && !force) || !talks || activeRec) return;                     
+  if (!force && text === lastSaid && Date.now() - lastSaidAt < 8000) return;   
   lastSaid = text; lastSaidAt = Date.now();
   stopSpeaking();
   const u = new SpeechSynthesisUtterance(text);
@@ -445,14 +444,13 @@ function speak(text, force = false) {
   u.rate = voiceRate;
   u.onend = u.onerror = () => { if (utterance === u) $('stopTalk').hidden = true; };
   utterance = u;
-  // some browsers stay silent if speak() runs immediately after cancel()
+  
   speakTimer = setTimeout(() => { $('stopTalk').hidden = false; speechSynthesis.speak(u); }, 120);
 }
 $('stopTalk').addEventListener('click', stopSpeaking);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') stopSpeaking(); });
 window.addEventListener('pagehide', stopSpeaking);
 
-/* Browsers do not say if a voice is female, so we recognise common female voice names. */
 const FEMALE = /female|zira|hazel|susan|aria|jenny|michelle|libby|sonia|natasha|clara|neerja|rosa|blessica|samantha|victoria|karen|moira|tessa|veena|fiona|google us english/i;
 let voiceName = store.get('voiceName', '');
 let voiceRate = Number(store.get('voiceRate', 1)) || 1;
@@ -463,11 +461,11 @@ function loadVoices() {
     return;
   }
   const all = speechSynthesis.getVoices();
-  if (!all.length) return;                          // they arrive a moment later
+  if (!all.length) return;                          
   const usable = all.filter(v => /^(en|fil|tl)/i.test(v.lang));
   const list = (usable.length ? usable : all).slice()
     .sort((a, b) => FEMALE.test(b.name) - FEMALE.test(a.name) || a.name.localeCompare(b.name));
-  if (!list.some(v => v.name === voiceName)) voiceName = list[0].name;   // female first
+  if (!list.some(v => v.name === voiceName)) voiceName = list[0].name;   
   $('voiceSel').innerHTML = list.map(v =>
     `<option value="${esc(v.name)}">${FEMALE.test(v.name) ? '\u2640 ' : ''}${esc(v.name)} (${esc(v.lang)})</option>`).join('');
   $('voiceSel').value = voiceName;
@@ -505,8 +503,8 @@ const MIC_ERRORS = {
 };
 $('micBtn').addEventListener('click', () => {
   if (!Recognition) return setMsg('Voice search is not supported by this browser. Try Chrome or Edge.');
-  if (activeRec) return activeRec.abort();          // tap again to cancel
-  stopSpeaking();                                   // so the mic does not hear the guide
+  if (activeRec) return activeRec.abort();         
+  stopSpeaking();                                   
   const rec = new Recognition();
   rec.lang = 'en-PH';
   rec.interimResults = true;
@@ -515,12 +513,12 @@ $('micBtn').addEventListener('click', () => {
   rec.onstart = () => {
     $('micBtn').classList.add('live');
     setMsg('Listening... say a place, e.g. "take me to the library".');
-    timer = setTimeout(() => rec.stop(), 8000);     // never listen forever
+    timer = setTimeout(() => rec.stop(), 8000);   
   };
   rec.onresult = e => {
     const last = e.results[e.results.length - 1];
     heard = Array.from(last, a => a.transcript);
-    $('search').value = heard[0];                   // show the words while you speak
+    $('search').value = heard[0];                   
     if (last.isFinal) rec.stop();
   };
   rec.onerror = e => { failed = e.error; };
@@ -553,7 +551,7 @@ function handleVoice(heard) {
   if (wantsRoute) startRouteTo(loc);
 }
 
-/* ---------- search ---------- */
+
 const SYNONYMS = {
   cr:'restroom', toilet:'restroom', comfort:'restroom', 'comfort room':'restroom',
   food:'canteen', cafeteria:'canteen', toge:'canteen',
@@ -648,7 +646,7 @@ $('searchForm').addEventListener('submit', e => {
   showDetails(best.l, true, best.room);
 });
 
-/* Any list of places: click selects it, hover shows its photo. */
+
 ['list', 'saved', 'suggest'].forEach(id => {
   $(id).addEventListener('click', e => {
     const b = e.target.closest('[data-id]');
@@ -669,7 +667,7 @@ $('searchForm').addEventListener('submit', e => {
   $(id).addEventListener('focusout', hideHover);
 });
 
-/* ---------- hover photo preview ---------- */
+
 function showHover(loc, rect) {
   const p = (photosBy.get(loc.id) || [])[0];
   const card = $('hovercard');
@@ -686,7 +684,6 @@ function showHover(loc, rect) {
 }
 function hideHover() { $('hovercard').hidden = true; }
 
-/* ---------- markers, chips, lists ---------- */
 function pinIcon(loc, isSel) {
   const size = isSel ? 44 : 32, crowd = crowdOf(loc);
   return L.divIcon({
@@ -744,7 +741,7 @@ $('chips').addEventListener('click', e => {
 });
 $('accessibleOnly').addEventListener('change', () => { renderMarkers(); renderList(); });
 
-/* ---------- nearest shortcuts ---------- */
+
 const QUICK = [
   ['Evacuation','Evacuation'], ['Clinic','Clinic'], ['Library','Library'],
   ['Canteen','Canteen'], ['Gymnasium','Gym'], ['Restroom','Nearest CR'],
@@ -788,7 +785,6 @@ function nearest(word) {
   setMsg(text); speak(text);
 }
 
-/* ---------- explorer stamp card ---------- */
 const STAMP_GOAL = 7;
 let stamps = store.get('stamps', []);
 function renderStamps(fresh = false) {
@@ -810,7 +806,7 @@ function addStamp(id) {
 }
 function showAward() {
   if ($('awardDialog').open) return;
-  const cat = $('heroCat').cloneNode(true);       // the "Where to?" cat celebrates
+  const cat = $('heroCat').cloneNode(true);       
   cat.removeAttribute('id');
   cat.setAttribute('class', 'mascot party');
   $('awardCat').replaceChildren(cat);
@@ -825,7 +821,7 @@ $('awardShow').addEventListener('click', showAward);
 $('awardReset').addEventListener('click', () => { stamps = []; store.set('stamps', stamps); renderStamps(); });
 $('heroSearch').addEventListener('click', () => { if (isMobile()) setSheet(false); $('search').focus(); });
 
-/* the category chips scroll with the mouse wheel, without a visible scroll bar */
+
 $('chips').addEventListener('wheel', e => {
   if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
   e.preventDefault();
@@ -843,7 +839,6 @@ window.addEventListener('pointermove', e => {
 window.addEventListener('pointerup', () => { dragX = null; setTimeout(() => { dragged = false; }); });
 $('chips').addEventListener('click', e => { if (dragged) e.stopImmediatePropagation(); }, true);
 
-/* ---------- panels ---------- */
 function setSheet(open) {
   $('side').classList.toggle('collapsed', !open);
   $('handle').setAttribute('aria-expanded', String(open));
@@ -863,7 +858,6 @@ document.querySelector('.tabs').addEventListener('click', e => {
   if (b) { setTab(b.dataset.tab); setSheet(true); }
 });
 
-/* ---------- details ---------- */
 function photoBlock(loc) {
   curPhotos = photosBy.get(loc.id) || [];
   curIdx = 0;
@@ -1029,7 +1023,7 @@ $('details').addEventListener('click', async e => {
   }
 });
 
-/* ---------- report form ---------- */
+
 $('reportCancel').addEventListener('click', () => $('reportDialog').close());
 $('reportForm').addEventListener('submit', async e => {
   e.preventDefault();
@@ -1043,7 +1037,7 @@ $('reportForm').addEventListener('submit', async e => {
   } catch (err) { $('textErr').textContent = err.message; }
 });
 
-/* ---------- lightbox ---------- */
+
 function openLightbox() {
   const p = curPhotos[curIdx];
   if (!p) return;
@@ -1058,12 +1052,12 @@ $('lbClose').addEventListener('click', closeLightbox);
 $('lightbox').addEventListener('click', e => { if (e.target === $('lightbox')) closeLightbox(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
-/* ---------- locator (my position) ---------- */
+
 function locatorIcon(walking) {
   return L.divIcon({
     className: '',
     html: `<span class="loc${walking ? ' walking' : ''}"><i class="ground"></i><span class="you ${locator}">${svg('l-' + locator)}</span></span>`,
-    iconSize: [50, 60], iconAnchor: [25, 58]            // the tip of the pin marks the position
+    iconSize: [50, 60], iconAnchor: [25, 58]            
   });
 }
 let startMarker = null;
@@ -1112,7 +1106,6 @@ $('gpsButton').addEventListener('click', async () => {
   } catch (e) { setMsg(e.message); }
 });
 
-/* ---------- routing ---------- */
 function distanceM(a, b) {
   const R = 6371000, rad = x => x * Math.PI / 180;
   const dLat = rad(b[0] - a[0]), dLng = rad(b[1] - a[1]);
@@ -1121,7 +1114,6 @@ function distanceM(a, b) {
 }
 const pathLength = pts => pts.slice(1).reduce((sum, p, i) => sum + distanceM(pts[i], p), 0);
 
-/* shortest distance in metres from a point to a line */
 function distToPath(p, pts) {
   const k = Math.cos(p[0] * Math.PI / 180) * 111320;
   const xy = q => [(q[1] - p[1]) * k, (q[0] - p[0]) * 110540];
@@ -1162,7 +1154,6 @@ async function fetchRoutes(from, to) {
   finally { clearTimeout(timer); }
 }
 
-/* crowded places that a route walks past (the destination itself is not counted) */
 function busyAlong(route, dest) {
   return locations.filter(l => l.id !== dest.id && ['crowded', 'moderate'].includes(crowdOf(l)) && distToPath(pos(l), route.points) < 25);
 }
@@ -1245,7 +1236,6 @@ function drawRoutes() {
     `<small>${r.dist === shortest ? 'Fastest' : 'Alternative'} &middot; ${r.busy.length ? 'passes ' + r.busy.length + ' busy place(s)' : 'no crowd reports on the way'}</small></button>`).join('');
   $('steps').innerHTML = best.steps.map(s => `<li>${esc(s.text)}${s.dist > 1 ? ` <small>${fmtDist(s.dist)}</small>` : ''}</li>`).join('');
 
-  // your chosen locator marks where you are starting from (GPS uses the live marker)
   if (startMarker) { map.removeLayer(startMarker); startMarker = null; }
   if ($('fromSel').value !== 'gps') {
     startMarker = L.marker(best.points[0], { icon: locatorIcon(false), zIndexOffset: 1300, interactive: false }).addTo(map);
@@ -1291,7 +1281,6 @@ $('swapBtn').addEventListener('click', () => {
   $('fromSel').value = b; $('toSel').value = a;
 });
 
-/* live walking: the locator follows your GPS and announces turns */
 $('walkBtn').addEventListener('click', () => {
   if (watchId !== null) return stopMoving();
   if (!routes.length) return;
@@ -1321,7 +1310,6 @@ $('walkBtn').addEventListener('click', () => {
   { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 });
 });
 
-/* preview: the chosen locator walks along the route */
 $('previewBtn').addEventListener('click', () => {
   if (!routes.length) return;
   stopMoving();
@@ -1347,7 +1335,6 @@ $('speakBtn').addEventListener('click', () => {
   if (routes.length) speak(routes[routeIdx].steps.map(s => s.text + (s.dist > 1 ? `, ${Math.round(s.dist)} metres` : '')).join('. '), true);
 });
 
-/* ---------- map tools ---------- */
 function togglePop(boxId, btnId) {
   const open = $(boxId).hidden;
   [['legend', 'legendBtn'], ['layerBox', 'layersBtn'], ['locatorBox', 'locatorBtn'], ['voiceBox', 'voiceBtn']].forEach(([box, btn]) => {
@@ -1363,14 +1350,10 @@ $('locatorBtn').addEventListener('click', () => togglePop('locatorBox', 'locator
 $('voiceBtn').addEventListener('click', () => { togglePop('voiceBox', 'voiceBtn'); loadVoices(); });
 $('recenterBtn').addEventListener('click', () => map.setView(VIEW, 17));
 
-/* ---------- evacuation area & exit lines ---------- */
 const EVAC_AREA = CIRCLE;
 const EVAC_LINES = [
-  // Upper campus walkway (between Third Building & Gymnasium out to G.R. Poblete Ave)
   [[14.24222, 120.97924], [14.24227, 120.97876]],
-  // Lower campus walkway (between First Building & Second Building out to G.R. Poblete Ave)
   [[14.24118, 120.97914], [14.24124, 120.97865]],
-  // Main exit line heading south along G.R. Poblete Ave to CvSU Silang Circle
   [[14.24227, 120.97876], [14.24181, 120.97869], [14.24124, 120.97865], [14.24078, 120.97861], [14.24056, 120.97856]]
 ];
 const evacLayer = L.layerGroup();
@@ -1431,7 +1414,6 @@ function toggleEvacuation(force) {
 $('evacBtn').addEventListener('click', () => toggleEvacuation());
 $('evacClose').addEventListener('click', () => { toggleEvacuation(false); if (selected?.category === 'Evacuation') renderDetails(selected); });
 
-/* ---------- map style switcher ---------- */
 function renderBasemapChoices() {
   $('baseChoices').innerHTML = [['street', 'Map'], ['satellite', 'Satellite']].map(([k, name]) =>
     `<button type="button" data-base="${k}" aria-pressed="${k === baseName}"><span class="bm-thumb ${k}"></span>${name}</button>`).join('');
@@ -1450,7 +1432,6 @@ $('baseChoices').addEventListener('click', e => {
   if (b) setBasemap(b.dataset.base);
 });
 
-/* ---------- data ---------- */
 async function loadPhotos() {
   try {
     const r = await request('photos.php');
@@ -1460,7 +1441,7 @@ async function loadPhotos() {
       if (!photosBy.has(p.location_id)) photosBy.set(p.location_id, []);
       photosBy.get(p.location_id).push(p);
     });
-  } catch { /* the map still works without photos */ }
+  } catch {  }
 }
 async function loadCrowd() {
   try {
@@ -1469,7 +1450,7 @@ async function loadCrowd() {
     rows.forEach(r => crowdBy.set(r.location_id, r));
     renderMarkers(); renderList();
     if (selected && $('crowdNow')) $('crowdNow').innerHTML = crowdText(selected);
-  } catch { /* crowd levels are optional */ }
+  } catch {  }
 }
 async function loadAll() {
   try {
@@ -1495,7 +1476,7 @@ async function loadNotices() {
   } catch { $('notices').textContent = 'Notices are unavailable.'; }
 }
 
-/* ---------- start ---------- */
+
 $('voiceRate').value = String(voiceRate);
 loadVoices();
 if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', loadVoices);

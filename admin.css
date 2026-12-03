@@ -1,7 +1,6 @@
 :root{
-  /* Your palette */
+ 
   --lime:#C2DC80; --petal:#EA9CAF; --orchid:#D56989; --lilac:#F3EEF1;
-  /* Darker shades of it, so text stays readable */
   --deep:#9c3d60; --ink:#3f1d2b; --muted:#7a5865; --line:#e6d6de;
   --display:"Fredoka","Segoe UI",system-ui,sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif;
   --r:24px; --shadow:0 6px 18px #3f1d2b26; --pop:3px 4px 0 var(--ink);
@@ -14,7 +13,6 @@ button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--orchid);outline-offset:2px}
 
-/* ---------- Top bar ---------- */
 .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--petal);color:var(--ink);padding:10px 16px;border-bottom:2px solid var(--ink)}
 .bar h1{margin:0;font-size:1.1rem;flex:1;min-width:220px;display:flex;align-items:center;gap:10px;line-height:1}
 .bar .mark{width:48px;height:48px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden;flex:none}
@@ -32,7 +30,6 @@ button{cursor:pointer}
 #msg:empty{display:none}
 #msg.err{background:var(--petal);color:var(--deep);border-left-color:var(--deep);font-weight:700}
 
-/* ---------- Layout ---------- */
 .layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;max-width:1500px;margin:auto;padding:16px;align-items:start}
 .sidenav{position:sticky;top:16px;display:grid;gap:6px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow)}
 .sidenav button{display:flex;align-items:center;gap:10px;padding:11px 12px;border:0;border-radius:12px;background:transparent;color:var(--deep);font-weight:700;text-align:left}
@@ -46,7 +43,6 @@ button{cursor:pointer}
 .card h2{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:1.05rem;color:var(--deep)}
 .card h2 .ico{background:var(--petal);padding:4px;border-radius:8px;width:1.8em;height:1.8em}
 
-/* ---------- Forms ---------- */
 label{display:block;font-size:.83rem;font-weight:600;color:var(--muted);margin:11px 0 4px}
 em{color:var(--deep);font-style:normal;font-weight:700}
 .field{width:100%;min-width:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
@@ -73,14 +69,12 @@ textarea.field{min-height:84px;resize:vertical}
 .check input{width:18px;height:18px;accent-color:var(--deep)}
 .hint{font-size:.85rem;color:var(--muted);margin:6px 0}
 
-/* ---------- Login ---------- */
 #loginView{max-width:420px;margin:7vh auto;border-top:6px solid var(--orchid)}
 #loginView .lock{width:58px;height:58px;border-radius:18px;background:var(--deep);color:var(--petal);display:grid;place-items:center;margin:0 auto 10px}
 #loginView .lock .ico{width:28px;height:28px}
 #loginView h2{justify-content:center;font-size:1.25rem}
 #loginView .sub{text-align:center;color:var(--muted);margin:0}
 
-/* ---------- Places ---------- */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
 .stat{background:#fff;border:1px solid var(--line);border-top:5px solid var(--orchid);border-radius:16px;padding:12px 16px}
 .stat strong{display:block;font-size:1.8rem;line-height:1.1;color:var(--deep)}
@@ -106,14 +100,12 @@ td.act .btn+.btn{margin-left:5px}
 .pill.maintenance{background:var(--orchid);color:#3f1d2b}
 .pill.closed,.pill.inactive{background:#fff;border:1.5px dashed var(--deep)}
 
-/* ---------- Map picker ---------- */
 #pickMap{height:380px;border-radius:14px;border:1.5px solid var(--line);margin-top:8px;z-index:0}
 .results{display:grid;gap:4px;max-height:170px;overflow:auto}
 .results button{display:flex;gap:8px;align-items:center;text-align:left;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .results button:hover{background:var(--lilac);border-color:var(--orchid)}
 .results small{display:block;color:var(--muted)}
 
-/* ---------- Photos ---------- */
 .photogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:10px 0}
 .photogrid figure{margin:0;background:var(--lilac);border:1px solid var(--line);border-radius:12px;padding:6px;display:grid;gap:6px}
 .photogrid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;cursor:zoom-in}
@@ -127,7 +119,6 @@ td.act .btn+.btn{margin-left:5px}
 .lightbox img{max-width:100%;max-height:90vh;border-radius:14px}
 .lightbox button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:14px;background:var(--petal);color:var(--deep);display:grid;place-items:center}
 
-/* ---------- Reports and notices ---------- */
 .items{display:grid;gap:10px}
 .items article{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px;border:1px solid var(--line);border-left:5px solid var(--orchid);border-radius:12px}
 .items article>div:first-child{flex:1;min-width:200px}
@@ -154,9 +145,6 @@ td.act .btn+.btn{margin-left:5px}
 @media (max-width:520px){ .row{grid-template-columns:minmax(0,1fr)} }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
 
-/* =====================================================
-   THEME: hand-drawn sticker style
-   ===================================================== */
 h1,h2,.btn,.sidenav,.stat strong,th{font-family:var(--display)}
 .card,.stat,.sidenav{border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--pop)}
 .card h2{color:var(--ink);font-size:1.15rem}
@@ -188,14 +176,10 @@ th{background:var(--lime);color:var(--ink)}
 
 #loginView{width:calc(100% - 32px)}
 
-/* =====================================================
-   MeowMap Clubhouse: scrapbook style
-   ===================================================== */
 body{background-color:var(--lilac);background-image:radial-gradient(#D5698940 1.5px,transparent 1.5px);background-size:22px 22px;min-height:100vh}
 #msg{transition:opacity .6s,transform .6s}
 #msg.fade{opacity:0;transform:translateY(10px)}
 
-/* sign in */
 #loginView{display:grid;grid-template-columns:1fr 1.1fr;max-width:780px;width:calc(100% - 32px);padding:0;overflow:hidden;border-radius:34px}
 .loginart{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:26px 18px 0;background:var(--lime);border-right:2px solid var(--ink)}
 .bubble{position:relative;margin:0;padding:10px 16px;background:#fff;border:2px solid var(--ink);border-radius:20px;font:600 1.05rem var(--display)}
@@ -205,11 +189,9 @@ body{background-color:var(--lilac);background-image:radial-gradient(#D5698940 1.
 #guard.hide .paws{transform:none;opacity:1}
 .loginform{padding:26px}
 
-/* side menu with a cat peeking over it */
 .sidenav{margin-top:46px;overflow:visible}
 .peek{position:absolute;width:76px;height:76px;top:-56px;left:50%;margin-left:-38px;pointer-events:none}
 
-/* welcome banner */
 .welcome{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px;padding:20px 24px;background:var(--petal);border:2px solid var(--ink);border-radius:34px 34px 34px 8px;box-shadow:var(--pop)}
 .welcome h2{margin:2px 0 14px;font:700 2.2rem/1.1 var(--display)}
 .welcome small{font-weight:800}
@@ -219,7 +201,6 @@ body{background-color:var(--lilac);background-image:radial-gradient(#D5698940 1.
 .quickacts button:hover{transform:rotate(-2deg)}
 .welcomecat{width:150px;height:140px;flex:none;margin-bottom:-20px;animation:bob 3s ease-in-out infinite}
 
-/* stickers and chart */
 .board{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-bottom:18px}
 .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0}
 .stats .stat{position:relative;display:grid;justify-items:center;align-content:center;text-align:center;padding:14px 8px;border:2px solid var(--ink);border-radius:24px;box-shadow:var(--pop);background:#fff;transform:rotate(-1.5deg);color:var(--ink)}
@@ -236,7 +217,6 @@ body{background-color:var(--lilac);background-image:radial-gradient(#D5698940 1.
 .bar-row i{display:block;height:14px;min-width:14px;background:var(--lime);border:2px solid var(--ink);border-radius:999px}
 .bar-row:nth-child(even) i{background:var(--petal)}
 
-/* places as taped photo cards */
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 16px;padding:18px 4px 6px}
 .polaroid{position:relative;display:flex;flex-direction:column;gap:3px;padding:10px 10px 12px;background:#fff;border:2px solid var(--ink);border-radius:8px;box-shadow:var(--pop);transform:rotate(-1deg);transition:transform .2s}
 .polaroid:nth-child(even){transform:rotate(1deg)}
@@ -256,7 +236,6 @@ body{background-color:var(--lilac);background-image:radial-gradient(#D5698940 1.
 .polaroid .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
 .polaroid.off .shot{filter:grayscale(1);opacity:.6}
 
-/* reports and notices as sticky notes */
 .items{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;padding-top:6px}
 .items article{position:relative;flex-direction:column;align-items:stretch;padding:20px 14px 14px;border:2px solid var(--ink);border-radius:4px 4px 28px 4px;background:#e8f2c9;box-shadow:var(--pop);transform:rotate(-1deg)}
 .items article:nth-child(even){background:#f8d3dc;transform:rotate(1deg)}
